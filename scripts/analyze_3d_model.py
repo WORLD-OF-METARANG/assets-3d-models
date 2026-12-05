@@ -434,9 +434,42 @@ def analyze_model_directory(
         valid_custom = bool(re.match(r"^[a-z0-9][a-z0-9-]{1,60}$", version_name))
         add_check("نام دایرکتوری دلخواه توسعه شخصی (Track 2)", "kebab-case معتبر", version_name, "PASS" if valid_custom else "FAIL")
 
-    # 2. 100MB Git LFS Package Cap
-    total_mb = round(sum(f.stat().st_size for f in model_dir.rglob("*") if f.is_file()) / (1024 * 1024), 2)
-    add_check("سقف حجم بسته (Git LFS Cap)", "<= 100 MB", f"{total_mb} MB", "PASS" if total_mb <= 100.0 else "FAIL")
+    # 2. Git LFS Package Cap (Dynamic from category-registry.json — supports 4K PBR Textures)
+    core_rules = registry.get("core_rules", {})
+    max_pkg_mb = float(core_rules.get("max_package_size_mb", 500.0))
+    max_tex_mb = float(core_rules.get("max_textures_size_mb", 400.0))
+    max_model_mb = float(core_rules.get("max_model_only_size_mb", 150.0))
+
+    tex_dir_path = model_dir / "textures"
+    tex_bytes = sum(f.stat().st_size for f in tex_dir_path.rglob("*") if f.is_file()) if tex_dir_path.exists() else 0
+    total_bytes = sum(f.stat().st_size for f in model_dir.rglob("*") if f.is_file())
+    model_only_bytes = max(0, total_bytes - tex_bytes)
+
+    total_mb = round(total_bytes / (1024 * 1024), 2)
+    tex_mb = round(tex_bytes / (1024 * 1024), 2)
+    model_only_mb = round(model_only_bytes / (1024 * 1024), 2)
+
+    add_check(
+        "سقف حجم کل بسته (Git LFS Cap - 4K Enabled)",
+        f"<= {max_pkg_mb:g} MB",
+        f"{total_mb} MB (Textures: {tex_mb} MB | Model/Other: {model_only_mb} MB)",
+        "PASS" if total_mb <= max_pkg_mb else "FAIL",
+        "" if total_mb <= max_pkg_mb else f"حجم کل پوشه از سقف {max_pkg_mb:g} مگابایت بیشتر است.",
+    )
+    add_check(
+        "سقف حجم تکسچرهای 4K (textures/)",
+        f"<= {max_tex_mb:g} MB",
+        f"{tex_mb} MB",
+        "PASS" if tex_mb <= max_tex_mb else "FAIL",
+        "" if tex_mb <= max_tex_mb else f"حجم پوشه textures/ از سقف {max_tex_mb:g} مگابایت بیشتر است.",
+    )
+    add_check(
+        "سقف حجم مش و فایل‌های غیرتکسچر (Model Only)",
+        f"<= {max_model_mb:g} MB",
+        f"{model_only_mb} MB",
+        "PASS" if model_only_mb <= max_model_mb else "FAIL",
+        "" if model_only_mb <= max_model_mb else "حجم فایل‌های خارج از textures/ زیاد است (فایل‌های سورس .blend/.fbx را حذف کنید).",
+    )
 
     # 3. 3D Model File (.glb / .gltf)
     model_files = sorted([f for f in model_dir.iterdir() if f.is_file() and f.suffix.lower() in {".glb", ".gltf"}])
