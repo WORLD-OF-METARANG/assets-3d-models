@@ -143,6 +143,48 @@ jobs:
           colors_raw = find("required colors", "رنگ‌های")
           hex_codes = [("#" + c.lstrip("#").upper()) for c in re.findall(r"#?[0-9a-fA-F]{6}", colors_raw)]
 
+          # Helper: extract attached images (Markdown ![alt](url) and HTML <img ... src="url">)
+          # while excluding shields.io badges, and return (cleaned_text, [(alt, url), ...])
+          MD_IMG_RE = re.compile(r"!\[([^\]]*)\]\((https?://[^\s\)]+)\)")
+          HTML_IMG_RE = re.compile(r"<img\b[^>]*?>", flags=re.IGNORECASE)
+          SRC_ATTR_RE = re.compile(r'src=["\'](https?://[^"\']+)["\']', flags=re.IGNORECASE)
+          ALT_ATTR_RE = re.compile(r'alt=["\']([^"\']*)["\']', flags=re.IGNORECASE)
+
+          attached_images = []
+          seen_urls = set()
+
+          def extract_images_from_text(text):
+              def _md_repl(match):
+                  alt = (match.group(1) or "").strip()
+                  url = match.group(2).strip()
+                  if "img.shields.io" in url:
+                      return match.group(0)
+                  if url not in seen_urls:
+                      seen_urls.add(url)
+                      attached_images.append((alt, url))
+                  return ""
+
+              def _html_repl(match):
+                  tag = match.group(0)
+                  m_src = SRC_ATTR_RE.search(tag)
+                  if not m_src:
+                      return tag
+                  url = m_src.group(1).strip()
+                  if "img.shields.io" in url:
+                      return tag
+                  m_alt = ALT_ATTR_RE.search(tag)
+                  alt = (m_alt.group(1) if m_alt else "").strip()
+                  if url not in seen_urls:
+                      seen_urls.add(url)
+                      attached_images.append((alt, url))
+                  return ""
+
+              cleaned = MD_IMG_RE.sub(_md_repl, text)
+              cleaned = HTML_IMG_RE.sub(_html_repl, cleaned)
+              # Collapse excessive blank lines left after removing image tags
+              cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+              return cleaned
+
           # Collect ALL remaining non-empty narrative/description/reference sections
           # (skip pure checkbox agreement sections like "- [X] ...")
           extra_blocks = []
@@ -152,11 +194,39 @@ jobs:
               non_empty_lines = [ln.strip() for ln in v.splitlines() if ln.strip()]
               if non_empty_lines and all(re.match(r"^-\s*\[[xX ]\]", ln) for ln in non_empty_lines):
                   continue
-              # Demote any H3 (###) inside user text to H4 (####) so CI's H3 parser never collides
-              safe_v = re.sub(r"^###\s+", "#### ", v, flags=re.MULTILINE)
-              extra_blocks.append((h, safe_v))
+              cleaned_v = extract_images_from_text(v)
+              if cleaned_v:
+                  # Demote any H3 (###) inside user text to H4 (####) so CI's H3 parser never collides
+                  safe_v = re.sub(r"^###\s+", "#### ", cleaned_v, flags=re.MULTILINE)
+                  extra_blocks.append((h, safe_v))
+
+          # Build responsive Gallery Markdown for 1 or multiple attached images
+          def build_image_gallery(images):
+              lines = []
+              if len(images) == 1:
+                  alt, url = images[0]
+                  caption = alt if (alt and alt.lower() not in {"image", "img"}) else "تصویر مرجع ۱ | Reference 1"
+                  lines.append(f"| {caption} |")
+                  lines.append("| :---: |")
+                  lines.append(f'| <a href="{url}"><img src="{url}" alt="{caption}" width="680" /></a> |')
+              else:
+                  # 2-column responsive gallery grid (handles odd/even counts cleanly)
+                  lines.append("| پیش‌نمایش ۱ | پیش‌نمایش ۲ |")
+                  lines.append("| :---: | :---: |")
+                  for i in range(0, len(images), 2):
+                      pair = images[i:i + 2]
+                      cells = []
+                      for offset, (alt, url) in enumerate(pair):
+                          idx = i + offset + 1
+                          caption = alt if (alt and alt.lower() not in {"image", "img"}) else f"تصویر مرجع {idx} | Ref #{idx}"
+                          cells.append(f'<a href="{url}"><img src="{url}" alt="{caption}" width="420" /></a><br/><sub><b>{caption}</b></sub>')
+                      if len(cells) == 1:
+                          cells.append("")
+                      lines.append(f"| {cells[0]} | {cells[1]} |")
+              return lines
 
           # Use H2 (##) for visual sections so CI's H3 (###) parser only reads the raw contract below
+          sec_num = 1
           out = [
               MARKER,
               '<div align="center">',
@@ -169,7 +239,7 @@ jobs:
               "",
               "---",
               "",
-              "## 📋 ۱. شناسنامه سفارش و مسیر تحویل (Order Identity)",
+              f"## 📋 {sec_num}. شناسنامه سفارش و مسیر تحویل (Order Identity)",
               "| ویژگی | مقدار استاندارد |",
               "| :--- | :--- |",
           ]
@@ -177,11 +247,12 @@ jobs:
               out.append(f"| **{k}** | {v} |")
 
           if tech_rows:
+              sec_num += 1
               out.extend([
                   "",
                   "---",
                   "",
-                  "## 📐 ۲. قرارداد فنی و تست خودکار (`Zero-Override` CI Contract)",
+                  f"## 📐 {sec_num}. قرارداد فنی و تست خودکار (`Zero-Override` CI Contract)",
                   "| معیار تست خودکار | مقدار مصوب | تلورانس / توضیح |",
                   "| :--- | :--- | :--- |",
               ])
@@ -189,11 +260,12 @@ jobs:
                   out.append(f"| **{k}** | `{v}` | {note} |")
 
           if hex_codes:
+              sec_num += 1
               out.extend([
                   "",
                   "---",
                   "",
-                  "## 🎨 ۳. پالت رنگ الزامی (`HEX` Palette)",
+                  f"## 🎨 {sec_num}. پالت رنگ الزامی (`HEX` Palette)",
                   "| کد رنگ (`HEX`) | پیش‌نمایش |",
                   "| :---: | :---: |",
               ])
@@ -201,13 +273,25 @@ jobs:
                   clean_hex = hc.lstrip("#")
                   out.append(f"| `{hc}` | ![{hc}](https://img.shields.io/badge/-%20%20%20%20%20%20-{clean_hex}?style=flat-square) |")
 
-          if extra_blocks:
-              section_num = 4 if hex_codes else 3
+          if attached_images:
+              sec_num += 1
               out.extend([
                   "",
                   "---",
                   "",
-                  f"## 📝 {section_num}. توضیحات و شرح فنی سفارش (Task Description & Brief)",
+                  f"## 🖼️ {sec_num}. گالری تصاویر مرجع و پیوست‌ها (Reference Images & Attachments)",
+                  f"> *{len(attached_images)} تصویر پیوست‌شده — برای مشاهده سایز اصلی روی هر تصویر کلیک کنید.*",
+                  "",
+              ])
+              out.extend(build_image_gallery(attached_images))
+
+          if extra_blocks:
+              sec_num += 1
+              out.extend([
+                  "",
+                  "---",
+                  "",
+                  f"## 📝 {sec_num}. توضیحات و شرح فنی سفارش (Task Description & Brief)",
                   "",
               ])
               for idx, (h, safe_v) in enumerate(extra_blocks):
