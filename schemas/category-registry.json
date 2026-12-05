@@ -11,9 +11,11 @@
     ],
     "dimensional_tolerance_pct": 0.02,
     "color_delta_e_threshold": 24.0,
-    "max_package_size_mb": 100.0,
+    "max_package_size_mb": 500.0,
     "min_render_images": 2,
-    "zero_override_branch": "main"
+    "zero_override_branch": "main",
+    "max_model_only_size_mb": 150.0,
+    "max_textures_size_mb": 400.0
   },
   "categories": {
     "building": {
