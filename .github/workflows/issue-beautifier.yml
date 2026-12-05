@@ -44,8 +44,8 @@ jobs:
               print("Issue already beautified or not a form-based issue. Skipping.")
               raise SystemExit(0)
 
-          # Parse GitHub Issue Form sections
-          sections = {}
+          # Parse GitHub Issue Form sections preserving order
+          sections = []
           for part in re.split(r"^###\s+", raw_body, flags=re.MULTILINE)[1:]:
               lines = part.splitlines()
               if not lines:
@@ -54,12 +54,15 @@ jobs:
               val = "\n".join(lines[1:]).strip()
               if val.lower() in {"_no response_", "none", "n/a"}:
                   val = ""
-              sections[heading] = val
+              sections.append((heading, val))
+
+          consumed_headings = set()
 
           def find(*keywords):
-              for h, v in sections.items():
+              for h, v in sections:
                   hl = h.lower()
                   if any(k.lower() in hl for k in keywords):
+                      consumed_headings.add(h)
                       return v
               return ""
 
@@ -89,7 +92,6 @@ jobs:
           zone = find("zone / project", "محدوده مکانی")
           citizen_id = find("citizen id", "شناسه شهروندی")
           parent_ref = find("parent model ref", "مدل مرجع")
-          description = find("description", "توضیحات", "additional notes", "شرح")
 
           target_path = "/".join([p for p in [root_dir, owner_id, slug, version] if p])
 
@@ -141,6 +143,19 @@ jobs:
           colors_raw = find("required colors", "رنگ‌های")
           hex_codes = [("#" + c.lstrip("#").upper()) for c in re.findall(r"#?[0-9a-fA-F]{6}", colors_raw)]
 
+          # Collect ALL remaining non-empty narrative/description/reference sections
+          # (skip pure checkbox agreement sections like "- [X] ...")
+          extra_blocks = []
+          for h, v in sections:
+              if h in consumed_headings or not v:
+                  continue
+              non_empty_lines = [ln.strip() for ln in v.splitlines() if ln.strip()]
+              if non_empty_lines and all(re.match(r"^-\s*\[[xX ]\]", ln) for ln in non_empty_lines):
+                  continue
+              # Demote any H3 (###) inside user text to H4 (####) so CI's H3 parser never collides
+              safe_v = re.sub(r"^###\s+", "#### ", v, flags=re.MULTILINE)
+              extra_blocks.append((h, safe_v))
+
           # Use H2 (##) for visual sections so CI's H3 (###) parser only reads the raw contract below
           out = [
               MARKER,
@@ -186,15 +201,22 @@ jobs:
                   clean_hex = hc.lstrip("#")
                   out.append(f"| `{hc}` | ![{hc}](https://img.shields.io/badge/-%20%20%20%20%20%20-{clean_hex}?style=flat-square) |")
 
-          if description:
-              # Demote any H3 inside description to H4 so it never collides with CI's H3 parser
-              safe_desc = re.sub(r"^###\s+", "#### ", description, flags=re.MULTILINE)
+          if extra_blocks:
+              section_num = 4 if hex_codes else 3
               out.extend([
                   "",
                   "---",
                   "",
-                  safe_desc,
+                  f"## 📝 {section_num}. توضیحات و شرح فنی سفارش (Task Description & Brief)",
+                  "",
               ])
+              for idx, (h, safe_v) in enumerate(extra_blocks):
+                  if len(extra_blocks) > 1:
+                      out.append(f"#### 🔹 {h}")
+                      out.append("")
+                  out.append(safe_v)
+                  if idx < len(extra_blocks) - 1:
+                      out.append("")
 
           out.extend([
               "",
