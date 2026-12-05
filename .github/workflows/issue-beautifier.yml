@@ -1,0 +1,257 @@
+name: "Issue Beautifier & Auto-Labeler (V5.0)"
+
+on:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: issue-beautifier-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions:
+  issues: write
+
+jobs:
+  beautify-issue:
+    name: "beautify-and-label-issue"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Format Issue Body & Apply Labels
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          MARKER = "<!-- METARANG-ISSUE-BEAUTIFIED -->"
+          token = os.environ["GITHUB_TOKEN"]
+          repo = os.environ["REPO"]
+          issue_num = os.environ["ISSUE_NUMBER"]
+          title = os.environ.get("ISSUE_TITLE", "").strip()
+          raw_body = os.environ.get("ISSUE_BODY", "") or ""
+
+          # Safety guard: skip if already beautified or not a structured Issue Form
+          if MARKER in raw_body or "### " not in raw_body:
+              print("Issue already beautified or not a form-based issue. Skipping.")
+              raise SystemExit(0)
+
+          # Parse GitHub Issue Form sections
+          sections = {}
+          for part in re.split(r"^###\s+", raw_body, flags=re.MULTILINE)[1:]:
+              lines = part.splitlines()
+              if not lines:
+                  continue
+              heading = lines[0].strip()
+              val = "\n".join(lines[1:]).strip()
+              if val.lower() in {"_no response_", "none", "n/a"}:
+                  val = ""
+              sections[heading] = val
+
+          def find(*keywords):
+              for h, v in sections.items():
+                  hl = h.lower()
+                  if any(k.lower() in hl for k in keywords):
+                      return v
+              return ""
+
+          # Detect category from title tag
+          tag_map = {
+              "BUILDING": ("building", "🏗️"),
+              "AVATAR": ("avatar", "🧑"),
+              "VEHICLE": ("vehicle", "🚗"),
+              "WEARABLE": ("wearable", "👕"),
+              "URBAN-PROP": ("urban-prop", "🪑"),
+              "INTERIOR": ("interior-decor", "🛋️"),
+              "FOLIAGE": ("foliage-nature", "🌿"),
+              "TECH": ("tech-gadget", "📱"),
+              "ART": ("art-sculpture", "🗿"),
+              "MODULAR": ("modular-kit", "🧩"),
+              "ANIMATION": ("animation-pack", "🎬"),
+              "ENV-VFX": ("environment-vfx", "✨"),
+          }
+          m_tag = re.match(r"^\[([A-Z0-9-]+)\]", title)
+          asset_type, icon = tag_map.get(m_tag.group(1), ("3d-asset", "🌐")) if m_tag else ("3d-asset", "🌐")
+
+          op_type = find("operation type", "نوع عملیات") or "New Creation"
+          root_dir = find("asset classification", "طبقه دایرکتوری")
+          owner_id = find("primary owner id", "شناسه مالک اصلی")
+          slug = find("model slug", "نام استاندارد مدل")
+          version = find("target version", "نسخه هدف") or "v1"
+          zone = find("zone / project", "محدوده مکانی")
+          citizen_id = find("citizen id", "شناسه شهروندی")
+          parent_ref = find("parent model ref", "مدل مرجع")
+          description = find("description", "توضیحات", "additional notes", "شرح")
+
+          target_path = "/".join([p for p in [root_dir, owner_id, slug, version] if p])
+
+          def badge(label, value, color):
+              if not value:
+                  return ""
+              l_enc = urllib.parse.quote(label)
+              v_enc = urllib.parse.quote(value.replace("-", "--").replace("_", "__"))
+              return f"![{label}](https://img.shields.io/badge/{l_enc}-{v_enc}-{color}?style=for-the-badge)"
+
+          badges = " ".join(filter(None, [
+              badge("Category", asset_type, "2563eb"),
+              badge("Owner", owner_id, "0f766e"),
+              badge("Version", version, "7c3aed"),
+              badge("Zone", zone.split("(")[0].strip() if zone else "", "0284c7"),
+              badge("Citizen", citizen_id, "334155"),
+          ]))
+
+          # Build Identity Table
+          id_rows = [
+              ("نوع عملیات (Operation)", f"`{op_type}`"),
+              ("مالک اصلی (Primary Owner)", f"`{owner_id}`" if owner_id else "-"),
+              ("شناسه شهروندی درخواست‌دهنده", f"`{citizen_id}`" if citizen_id else "-"),
+              ("محدوده مکانی (Zone)", zone or "-"),
+              ("مسیر دقیق تحویل در PR", f"`{target_path}/`" if target_path else "-"),
+          ]
+          if parent_ref:
+              id_rows.append(("مدل مرجع (Parent Ref)", f"`{parent_ref}`"))
+
+          # Build Technical Contract Table (only populated fields)
+          tech_fields = [
+              ("متراژ زیربنا (Footprint)", find("footprint", "متراژ"), "±2%"),
+              ("طول مدل (Length)", find("length", "طول مدل"), "±2%"),
+              ("عرض مدل (Width)", find("width", "عرض مدل"), "±2%"),
+              ("ارتفاع مدل (Height)", find("height", "ارتفاع مدل"), "±2%"),
+              ("تراز کف (`Y = 0`)", find("ground aligned", "تراز دقیق کف", "تراز کف"), "±0.05m"),
+              ("فضای داخلی (Interior)", find("interior", "فضای داخلی"), "استاندارد سازه"),
+              ("نورپردازی شب (`Emissive`)", find("night emissive", "نورپردازی شب"), "پلاگین سازه"),
+              ("حداکثر پالیگان (Triangles)", find("max polygons", "پالیگان"), "سقف قطعی"),
+              ("حداکثر پوینت (Vertices)", find("max points", "پوینت"), "سقف قطعی"),
+              ("حداکثر استخوان (Max Bones)", find("max bone count", "تعداد استخوان"), "RPM / WebGL"),
+              ("زیرنوع وسیله نقلیه", find("vehicle subtype", "زیرنوع وسیله نقلیه"), "Unity 6"),
+              ("وضعیت انیمیشن", find("animation status", "وضعیت انیمیشن"), "الزامی در صورت ثبت"),
+              ("محدودیت تکسچر", find("texture specs", "محدودیت تکسچر"), "پوشه textures/"),
+          ]
+          tech_rows = [(k, v, note) for k, v, note in tech_fields if v]
+
+          # Extract HEX colors for visual swatch table
+          colors_raw = find("required colors", "رنگ‌های")
+          hex_codes = [("#" + c.lstrip("#").upper()) for c in re.findall(r"#?[0-9a-fA-F]{6}", colors_raw)]
+
+          # Use H2 (##) for visual sections so CI's H3 (###) parser only reads the raw contract below
+          out = [
+              MARKER,
+              '<div align="center">',
+              "",
+              f"# {icon} {title}",
+              "",
+              badges,
+              "",
+              "</div>",
+              "",
+              "---",
+              "",
+              "## 📋 ۱. شناسنامه سفارش و مسیر تحویل (Order Identity)",
+              "| ویژگی | مقدار استاندارد |",
+              "| :--- | :--- |",
+          ]
+          for k, v in id_rows:
+              out.append(f"| **{k}** | {v} |")
+
+          if tech_rows:
+              out.extend([
+                  "",
+                  "---",
+                  "",
+                  "## 📐 ۲. قرارداد فنی و تست خودکار (`Zero-Override` CI Contract)",
+                  "| معیار تست خودکار | مقدار مصوب | تلورانس / توضیح |",
+                  "| :--- | :--- | :--- |",
+              ])
+              for k, v, note in tech_rows:
+                  out.append(f"| **{k}** | `{v}` | {note} |")
+
+          if hex_codes:
+              out.extend([
+                  "",
+                  "---",
+                  "",
+                  "## 🎨 ۳. پالت رنگ الزامی (`HEX` Palette)",
+                  "| کد رنگ (`HEX`) | پیش‌نمایش |",
+                  "| :---: | :---: |",
+              ])
+              for hc in hex_codes:
+                  clean_hex = hc.lstrip("#")
+                  out.append(f"| `{hc}` | ![{hc}](https://img.shields.io/badge/-%20%20%20%20%20%20-{clean_hex}?style=flat-square) |")
+
+          if description:
+              # Demote any H3 inside description to H4 so it never collides with CI's H3 parser
+              safe_desc = re.sub(r"^###\s+", "#### ", description, flags=re.MULTILINE)
+              out.extend([
+                  "",
+                  "---",
+                  "",
+                  safe_desc,
+              ])
+
+          out.extend([
+              "",
+              "---",
+              "",
+              "<details>",
+              "<summary>🤖 قرارداد ماشینی تست خودکار (CI Machine-Readable Contract — ویرایش نشود)</summary>",
+              "",
+              raw_body.strip(),
+              "",
+              "### End of Contract",
+              "V5.0",
+              "",
+              "</details>",
+          ])
+
+          new_body = "\n".join(out)
+
+          def gh_api(method, path, payload=None):
+              url = f"https://api.github.com/repos/{repo}{path}"
+              data = json.dumps(payload).encode("utf-8") if payload is not None else None
+              req = urllib.request.Request(
+                  url,
+                  data=data,
+                  method=method,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "Content-Type": "application/json",
+                      "User-Agent": "MetaRang-Issue-Beautifier/5.0",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      return resp.status, json.loads(resp.read().decode("utf-8") or "{}")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode("utf-8", errors="replace")
+
+          # 1. Update Issue Body
+          st, res = gh_api("PATCH", f"/issues/{issue_num}", {"body": new_body})
+          print(f"PATCH issue #{issue_num} -> HTTP {st}")
+          if st >= 300:
+              raise RuntimeError(f"Failed to update issue: {res}")
+
+          # 2. Ensure & Apply Colored Labels
+          labels_to_apply = [
+              (f"type:{asset_type}", "2563EB", f"3D Asset Category: {asset_type}"),
+              ("v5-standard", "7C3AED", "MR-3D-EXEC-V5.0 Automated Contract"),
+          ]
+          if owner_id:
+              labels_to_apply.append((f"owner:{owner_id}", "0F766E", f"Primary Owner: {owner_id}"))
+
+          label_names = []
+          for name, color, desc in labels_to_apply:
+              gh_api("POST", "/labels", {"name": name, "color": color, "description": desc})
+              label_names.append(name)
+
+          st_l, res_l = gh_api("POST", f"/issues/{issue_num}/labels", {"labels": label_names})
+          print(f"Applied labels {label_names} -> HTTP {st_l}")
+          PY
