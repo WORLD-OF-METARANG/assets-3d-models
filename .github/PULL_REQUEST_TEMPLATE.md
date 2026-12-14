@@ -1,3 +1,13 @@
+<!-- AUTO-SYNCED FROM WORLD-OF-METARANG/ci-actions/templates/pr/assets-3d-models.md — DO NOT EDIT MANUALLY -->
+
+## شناسه و اتصال تسک | Task Metadata (Required / الزامی)
+
+- Task-UID: `TASK-UID-HERE` *(مثال: `EP-01-FE`)*
+- Citizen-ID: `HM-0000000` *(شناسه شهروندی متارنگ جهت ثبت در رزومه بین‌المللی)*
+- Linked Issue: Closes WORLD-OF-METARANG/task-hub# *(یا `Closes #<N>` برای ایشوی داخلی همین مخزن)*
+
+---
+
 ## ۱. انتخاب مسیر ارسال (Dual-Track PR | MR-3D-EXEC-V5.0)
 <!-- یکی از دو مسیر زیر را تکمیل کنید -->
 
@@ -24,3 +34,9 @@
 - [ ] در صورت `avatar`: سازگاری کامل با **Ready Player Me** و وجود **Blendshapes** (Visemes/ARKit) رعایت شده است.
 - [ ] در صورت `vehicle`: نام‌گذاری و تفکیک مش‌های متحرک مطابق استاندارد **Unity 6** (محور `+Z`) رعایت شده است.
 - [ ] حساب گیت‌هاب من در بخش **«درباره من»** سامانه متارنگ ثبت شده و مفاد **لایسنس دوگانه V5.0** (`CC BY-NC-SA 4.0` + انحصار فروش در سامانه سه‌بعدی متا + بند صیانت از اعتبار زیرساخت) را می‌پذیرم.
+
+---
+
+## تعهدنامه حقوقی و لایسنس متن‌باز | DCO & Open-Source License Agreement (Required / الزامی)
+- [ ] **DCO Sign-Off:** تأیید می‌کنم این کد/اثر حاصل کار اصیل من است و حق قانونی انتشار آن را دارم. (`Signed-off-by`)
+- [ ] **License Agreement:** می‌پذیرم مشارکت من تحت لایسنس رسمی این مخزن (`GNU AGPL-3.0` / `MIT` / `CC BY-NC-SA 4.0`) منتشر شده و گزارش KPI آن در دفتر کل `WORLD-OF-METARANG/task-hub` ثبت شود.
