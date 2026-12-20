@@ -1,15 +1,18 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+<!-- METARANG-DOC-REV: 2026-12-20T20:34:06Z | 4346139ca0da -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / assets-3d-models" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/assets-3d-models" />
   <meta itemprop="programmingLanguage" content="Python 3.12 (Pillow, Tkinter), glTF 2.0 / GLB, JSON Schema, HMAC-SHA256 Webhook, Git LFS" />
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="en-US" />
+</div>
 
 ![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.ja.md)
-> **Governance Role (`3d-spatial-unity` · `REPO-030`):** Official **`MR-3D-EXEC-V5.0`** GitOps 3D Asset Factory & Automated Contract Validator for **World of MetaRang** & Ariana Island (`41` tracked files, `9` Python modules / `1,432` LOC, `35` indexed symbols, `12` specialized YAML Issue Forms). Validates binary GLB/glTF 2.0 polygon budgets, real-world meter dimensions, Ready Player Me humanoid rigs, 10 Unity 6 vehicle node hierarchies, CIELAB `Delta-E` render color tolerances, Git LFS packaging (`<=100MB`), offline Windows Tkinter GUI testing, catalog generation, and `HMAC-SHA256` signed webhook deployment (`X-MetaRang-Signature-256`) into `WORLD-OF-METARANG/shop-3d-api`.
+
+> **Architectural Role (`3d-spatial-unity` · `REPO-030`):** [!IMPORTANT] Dual-License Policy (Public Repository + Exclusive Commercial Protection): This repository is maintained as Public so 3D artists, developers, and trainees can download, inspect, fork, and contribute model...
 <!-- METARANG-7LANG-HEADER-END -->
 
 # `WORLD-OF-METARANG / assets-3d-models` (`MR-3D-EXEC-V5.0` 12-Category 3D Asset GitOps & Validation Pipeline)
@@ -224,5 +227,3 @@ Every engineering or documentation change across the 40-repository **World of Me
 - **Vault 3 (`repo-topology`):** `topology/agents-guides/assets-3d-models.GEMINI.md` (mirrored to root `GEMINI.md`)
 - **Vault 4 (`executive-specs`):** `architecture/dossiers/3d-spatial-unity/assets-3d-models-charter.md`
 - **Vault 5 (`metarang-media`):** `geo-dossiers/assets-3d-models.md` (`Schema.org/SoftwareSourceCode`)
-
-</div>
