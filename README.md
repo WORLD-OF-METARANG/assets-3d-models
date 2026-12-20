@@ -1,588 +1,228 @@
-<div align="center">
+<!-- METARANG-7LANG-HEADER-START -->
+<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <meta itemprop="name" content="WORLD-OF-METARANG / assets-3d-models" />
+  <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/assets-3d-models" />
+  <meta itemprop="programmingLanguage" content="Python 3.12 (Pillow, Tkinter), glTF 2.0 / GLB, JSON Schema, HMAC-SHA256 Webhook, Git LFS" />
+  <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
+  <meta itemprop="inLanguage" content="en-US" />
 
-# 🌐 Model3d-Metaverse-Rang | مخزن مرکزی مدل‌های سه‌بعدی متاورس رنگ
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
-**Official GitOps Infrastructure, 12-Category Plugin Architecture, Issue-Driven Automated Testing & 3DMeta-Shop Integration for MetaRang & Ariana Island**
+**Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/assets-3d-models/blob/main/docs/i18n/README.ja.md)
+> **Governance Role (`3d-spatial-unity` · `REPO-030`):** Official **`MR-3D-EXEC-V5.0`** GitOps 3D Asset Factory & Automated Contract Validator for **World of MetaRang** & Ariana Island (`41` tracked files, `9` Python modules / `1,432` LOC, `35` indexed symbols, `12` specialized YAML Issue Forms). Validates binary GLB/glTF 2.0 polygon budgets, real-world meter dimensions, Ready Player Me humanoid rigs, 10 Unity 6 vehicle node hierarchies, CIELAB `Delta-E` render color tolerances, Git LFS packaging (`<=100MB`), offline Windows Tkinter GUI testing, catalog generation, and `HMAC-SHA256` signed webhook deployment (`X-MetaRang-Signature-256`) into `WORLD-OF-METARANG/shop-3d-api`.
+<!-- METARANG-7LANG-HEADER-END -->
 
-[![Spec Version](https://img.shields.io/badge/Exec_Doc-MR--3D--EXEC--V5.0-0f766e?style=for-the-badge)](https://metarang.com)
-[![License](https://img.shields.io/badge/License-Dual%20(CC%20BY--NC--SA%204.0%20%2B%20Commercial)-dc2626?style=for-the-badge)](./LICENSE)
-[![Branch Protection](https://img.shields.io/badge/Main_Branch-Zero--Override_Locked-1e293b?style=for-the-badge)](#-9-zero-override-main-lock--repository-governance)
-[![Categories](https://img.shields.io/badge/Plugin_Categories-12_Specialized-2563eb?style=for-the-badge)](#-4-plugin-based-architecture--12-specialized-categories)
-[![Git LFS](https://img.shields.io/badge/Git_LFS-Enabled_(Max_100MB)-0284c7?style=for-the-badge)](./.gitattributes)
-[![3D Marketplace](https://img.shields.io/badge/Marketplace-3DMeta--Shop-7c3aed?style=for-the-badge)](https://github.com/iranpsc/3DMeta-Shop-Object-3D)
+# `WORLD-OF-METARANG / assets-3d-models` (`MR-3D-EXEC-V5.0` 12-Category 3D Asset GitOps & Validation Pipeline)
 
-### 🌍 Language / انتخاب زبان
-**[🇬🇧 English Documentation](#-english-documentation)** &nbsp;|&nbsp; **[🇮🇷 مستندات فارسی](#-مستندات-فارسی)**
+Official **`MR-3D-EXEC-V5.0`** GitOps 3D Asset Factory & Automated Contract Validator for **World of MetaRang** & Ariana Island (`41` tracked files, `9` Python modules / `1,432` LOC, `35` indexed symbols, `12` specialized YAML Issue Forms). Validates binary GLB/glTF 2.0 polygon budgets, real-world meter dimensions, Ready Player Me humanoid rigs, 10 Unity 6 vehicle node hierarchies, CIELAB `Delta-E` render color tolerances, Git LFS packaging (`<=100MB`), offline Windows Tkinter GUI testing, catalog generation, and `HMAC-SHA256` signed webhook deployment (`X-MetaRang-Signature-256`) into `WORLD-OF-METARANG/shop-3d-api`.
 
-</div>
-
----
-
-<a id="-english-documentation"></a>
-<div dir="ltr">
-
-# 🇬🇧 English Documentation (`MR-3D-EXEC-V5.0`)
-
-> [!IMPORTANT]
-> **Dual-License Policy (Public Repository + Exclusive Commercial Protection):**
-> This repository is maintained as **Public** so 3D artists, developers, and trainees can download, inspect, fork, and contribute models via Pull Requests (**under `CC BY-NC-SA 4.0` — Non-Commercial Use Only**).
-> Any **commercial or operational deployment** is strictly permitted only after purchasing a license through **3DMeta-Shop** (`3DMeta-Shop-Object-3D`) and having the buyer's Citizen ID recorded in the platform database and the model's `owners.json` file.
-
-> [!CAUTION]
-> **Integrity Clause + Absolute `main` Branch Lock (`Zero-Override`):**
-> 1. Any malicious usage, publishing corrupted derivatives under the MetaRang brand, or actions that undermine the credibility of a model, its Primary Owner (e.g., `BN-1000`), or MetaRang infrastructure constitutes a direct license violation.
-> 2. **`enforce_admins: true` (Zero-Override)** is enforced on `main`; no user—including repository administrators—can override or merge a Pull Request with failing automated analysis checks.
-
-## 📑 Table of Contents
-
-- [1. Vision & Five Pillars of Sustainability](#-1-vision--five-pillars-of-sustainability)
-- [2. Ecosystem Architecture & Two-Way Automation](#-2-ecosystem-architecture--two-way-automation)
-- [3. Central Directory Structure (5 Ownership + 3 System Layers)](#-3-central-directory-structure-5-ownership--3-system-layers)
-- [4. Plugin-Based Architecture & 12 Specialized Categories](#-4-plugin-based-architecture--12-specialized-categories)
-- [5. Specialized Standards: Avatars (RPM) & Vehicles (Unity 6)](#-5-specialized-standards-avatars-rpm--vehicles-unity-6)
-- [6. Dual-Track Development & Versioning (Issue-Backed vs. Self-Initiated)](#-6-dual-track-development--versioning-issue-backed-vs-self-initiated)
-- [7. Live `main` Catalog, Issue Auto-Linker Bot & Local Tester](#-7-live-main-catalog-issue-auto-linker-bot--local-tester)
-- [8. Core Engine Testing Contract & Standard JSON Schemas](#-8-core-engine-testing-contract--standard-json-schemas)
-- [9. Zero-Override `main` Lock & Repository Governance](#-9-zero-override-main-lock--repository-governance)
-- [10. Implementation Roadmap (7 Phases - V5.0)](#-10-implementation-roadmap-7-phases---v50)
+> **Security & Public Repository Notice: Never commit production credentials, signing keys, TLS private keys, `.env` secrets, or unencrypted tokens to public branches, issues, or Pull Requests. Report vulnerabilities confidentially per `SECURITY.md`.**
 
 ---
 
-## 🎯 1. Vision & Five Pillars of Sustainability
+## 1. Architectural Role & 4D Governance Taxonomy
 
-Built on executive specification **`MR-3D-EXEC-V5.0`**, **`Model3d-Metaverse-Rang`** serves as the automated production, technical auditing, versioning, and deployment backbone for 3D assets across **MetaRang** and **Ariana Island**, sustaining five core pillars with zero human error:
+Official **`MR-3D-EXEC-V5.0`** GitOps 3D Asset Factory & Automated Contract Validator for **World of MetaRang** & Ariana Island (`41` tracked files, `9` Python modules / `1,432` LOC, `35` indexed symbols, `12` specialized YAML Issue Forms). Validates binary GLB/glTF 2.0 polygon budgets, real-world meter dimensions, Ready Player Me humanoid rigs, 10 Unity 6 vehicle node hierarchies, CIELAB `Delta-E` render color tolerances, Git LFS packaging (`<=100MB`), offline Windows Tkinter GUI testing, catalog generation, and `HMAC-SHA256` signed webhook deployment (`X-MetaRang-Signature-256`) into `WORLD-OF-METARANG/shop-3d-api`.
 
-| Strategic Pillar | Operational Mechanism in V5.0 |
-| :--- | :--- |
-| **1. 3D Order Fulfillment** | Structured organizational, investor (e.g., Matrix Exit Fund `BN-1000`), and urban orders submitted via **12 specialized Issue Forms** with machine-readable test contracts. |
-| **2. Precision 3D Marketplace (`3DMeta-Shop`)** | Exclusive commercial licensing via **Laravel API** and **Next.js**, supporting **independent citizen pricing** for self-initiated derivatives and reverse sync to `owners.json`. |
-| **3. Training & Development Workshops** | Open public repository for real-world portfolio building; GitHub accounts and social links from the MetaRang **"About Me"** profile (via **Golang** microservice) auto-bind to Citizen IDs. |
-| **4. 3D Data Analytics Hub** | Automated generation of `product-detail.json` capturing real-world dimensions (meters), footprint, polygons, vertices, textures, animations, `HEX` color palettes, RPM rigs, and vehicle meshes. |
-| **5. Plugin-Based Automation (GitOps)** | Single Source of Truth analyzer powering both CI and **`MetaRang-3D-Tester.exe`**, `Zero-Override` protection, live catalog, Issue Auto-Linker bot, and queued `owners.json` sync. |
+| Governance Dimension | Verified Ground-Truth Value | Canonical Reference |
+| :--- | :--- | :--- |
+| **Repository ID & Package** | `REPO-030` · `WORLD-OF-METARANG/assets-3d-models` · `Model3d-Metaverse-Rang` (`MR-3D-EXEC-V5.0`, v`5.0.0`) | `audit-engine/catalog/index-40-repos.json` |
+| **Dimension 1 — Science Branch** | `3d-spatial-unity` (3D Spatial World, Unity 6 & 3D Asset Pipeline) | `audit-engine/catalog/index-40-repos.json` |
+| **Dimension 2 — Execution Plane** | Spatial-Unity-GIS (`python-glb-validator-gitops-lfs`) | `repo-topology/topology/repos.json` |
+| **Dimension 3 — Criticality Tier** | `Tier-2-Core-Domain` | `executive-specs/architecture/org-40-taxonomy.json` |
+| **Dimension 4 — Audit Version & Readiness** | `AUDIT-v2026.12.19-R3` · **`91%`** | `audit-engine` Forensic Vault |
+| **Baseline Commit SHA (`origin/main`)** | `d777125652905c296981bf145a59dcf4d2b540c7` | `git rev-parse origin/main` |
+| **Codebase Footprint** | **`41`** tracked files · **`9`** non-test modules (`1,432` LOC) · **`0`** test/selftest files | Direct AST & Git scan of `origin/main` |
+| **Exported Public Symbols** | **`35`** indexed AST / protocol / workflow symbols | `code-graph/snapshots/repos/assets-3d-models.symbols.json` |
+| **License & Ownership** | `Dual (CC BY-NC-SA 4.0 + 3DMeta-Shop Commercial)` · CODEOWNER `@hosseinqadiri` | `LICENSE`, `.github/CODEOWNERS` |
+| **Atomic-Lock Peers** | `world-3d-client`, `shop-3d-api`, `shop-3d-web`, `ci-actions` | Cross-repo dependency mesh |
+| **Primary Domains & Bale Group** | `api.model3d.ir`, `3d.metarang.com`, `world.metarang.com` · `repo:assets-3d-models` (`team_chat_id: 4478637823`) | `github-bale-router/kv-seed.json` |
 
 ---
 
-## 🔄 2. Ecosystem Architecture & Two-Way Automation
+## 2. Cross-Repository Architecture & Execution Topology
+
+### 2.1 Cross-Repository Dependency & Blast-Radius Flowchart
 
 ```mermaid
 flowchart LR
-    A[Open Issue in 1 of 12 Categories\nor Self-Initiated Citizen PR] --> B[Download Reference from Live Catalog\n& Test Locally via MetaRang-3D-Tester.exe]
-    B --> C[Submit Pull Request\nwith Closes #N or derivative-config.json]
-    C --> D{Pre-Merge Analysis Action\nCore Engine + Category Plugin}
-    D -- FAIL --> E[Merge Blocked\nZero-Override + Detailed Report]
-    D -- PASS --> F[Manager Reviews Checklist\n& Approves Merge]
-    F --> G[Auto-Deploy + Update Catalog\nHMAC Webhook + Commit SHA + 3x Retry]
-    G --> H[(Laravel Backend\n3DMeta-Shop-Object-3D)]
-    H --> I[Publish on Next.js Frontend\n3DMeta-Shop-Object-3D-Frontend]
-    I --> J[Citizen Purchases License]
-    J --> K[Laravel Queue Worker\nSequential Lock - No Merge Conflict]
-    K --> L[Auto-Commit Buyer Citizen ID\nto owners.json in Model Directory]
+    ART["3D Artist / Blender / Substance"] -->|"PR + Git LFS (<=100MB .glb/.ktx2)"| REPO["assets-3d-models (MR-3D-EXEC-V5.0)"]
+    REPO -->|"ci-actions@v2 gate-3d-v5-analysis"| ANA["scripts/analyze_3d_model.py + validators/*"]
+    ANA -->|"schemas/category-registry.json"| REG["12-Category Plugin Registry"]
+    REPO -->|"HMAC-SHA256 X-MetaRang-Signature-256"| SHOP["shop-3d-api (3DMeta-Shop Marketplace)"]
+    SHOP -->|"Published Catalog & Licenses"| WEB["shop-3d-web"]
+    REPO -->|"Unity 6 Prefabs & GLB/KTX2"| CLI["world-3d-client (Unity 6000.2.6f2)"]
 ```
 
-### Connected Ecosystem & Tech Stack
-
-| Component | Tech Stack | Repository / URL | Role |
-| :--- | :--- | :--- | :--- |
-| **Central 3D Model Repository** | Git LFS + Python Plugins + GitHub Actions | [`iranpsc/Model3d-Metaverse-Rang`](https://github.com/iranpsc/Model3d-Metaverse-Rang) | Asset storage, plugin validation, live catalog, `product-detail.json`, and `owners.json` |
-| **3DMeta-Shop Backend** | **Laravel API** + Queue Worker | [`iranpsc/3DMeta-Shop-Object-3D`](https://github.com/iranpsc/3DMeta-Shop-Object-3D) | Signed Webhook receiver, DB & analytics filters, pricing, orders, and queued `owners.json` sync |
-| **3DMeta-Shop Frontend** | **Next.js** | [`iranpsc/3DMeta-Shop-Object-3D-Frontend`](https://github.com/iranpsc/3DMeta-Shop-Object-3D-Frontend) | 12-category storefront, generated details, technical filters, and checkout |
-| **Citizen Identity Service ("About Me")** | **Golang Microservice** (with Fallback Adapter) | `metarang.com` / `world.metarang.com` | Tamper-proof mapping of GitHub account & social links to **Citizen ID** |
-
----
-
-## 🗂️ 3. Central Directory Structure (5 Ownership + 3 System Layers)
-
-The owner directory name (e.g., `BN-1000` for **Matrix Exit Fund**) designates the **Primary Owner**, and all files for each release are consolidated inside a versioned `v<N>` directory (`v1`, `v2`, ...):
-
-```text
-Model3d-Metaverse-Rang/
-├── 01-investors-assets/                 # Investor & MetaRang investment assets
-│   └── BN-1000/                         # Primary Owner ID (Matrix Exit Fund)
-│       ├── lighthouse/                  # Ariana Island Lighthouse
-│       │   ├── v1/                      # All files for Version 1
-│       │   │   ├── lighthouse.gltf      # or .glb (Git LFS - Max 100MB per package)
-│       │   │   ├── lighthouse.bin
-│       │   │   ├── textures/            # PBR textures (4K / KTX2 / PNG)
-│       │   │   ├── renders/             # Minimum 2 renders for color & detail generation
-│       │   │   ├── product-detail.json  # Auto-generated metadata for Webhook deploy
-│       │   │   └── owners.json          # Auto-updated buyer Citizen IDs after purchase
-│       │   └── v2/                      # Official Issue-backed upgrade
-│       ├── beach-club/v1/               # Ariana Island Beach Club
-│       ├── exchange/v1/                 # Ariana Island Exchange
-│       ├── diving-station/v1/           # Ariana Island Diving Station
-│       ├── surfing-station/v1/          # Ariana Island Surfing Station
-│       └── teleport-gate/v1/            # Ariana Island Teleport Gate
-├── 02-companies-holdings/               # Independent companies & holdings (<HOLDING-ID>/<slug>/v1/)
-├── 03-citizen-creations/                # Independent citizen creations (<HM-CITIZEN-ID>/<slug>/v1/)
-├── 04-metarang-core-assets/             # Core MetaRang platform assets (<category>/<slug>/v1/)
-├── 05-forked-developments/              # Self-initiated citizen derivatives (<HM-ID>/<custom-name>/<custom-variant>/)
-├── catalog/                             # [System] Live searchable catalog of main branch models
-│   ├── CATALOG.md                       # Searchable table with direct links
-│   └── catalog.json                     # Lightweight index for bots & desktop tester
-├── schemas/                             # [System] Central registry for 12 categories
-│   └── category-registry.json           # Single point to add future categories without core edits
-├── scripts/
-│   ├── analyze_3d_model.py              # Shared Core Engine analyzer
-│   └── validators/                      # 12 specialized validator plugins (building.py, avatar.py, vehicle.py, ...)
-├── tools/
-│   └── metarang_3d_tester_gui.py        # Source for standalone MetaRang-3D-Tester.exe
-└── .github/
-    ├── ISSUE_TEMPLATE/                  # 12 specialized Issue Forms + config.yml
-    ├── PULL_REQUEST_TEMPLATE.md         # Dual-track PR template
-    └── workflows/                       # pre-merge-analysis, issue-auto-linker, update-catalog, auto-deploy, build-exe
-```
-
----
-
-## 🧩 4. Plugin-Based Architecture & 12 Specialized Categories
-
-To guarantee long-term scalability, validation is split into a **Core Engine** (common to all models) and **12 Specialized Plugins** dynamically loaded via `schemas/category-registry.json` and Issue labels (`type:<category>`). Each category has a single unified Issue Form containing an operation dropdown (`New Creation` / `Official Upgrade v2` / `Fork & Divergent Development`):
-
-| Category Code (`asset_type`) | Issue Form Title | Key Examples in MetaRang | Plugin-Specific Automated Checks |
-| :--- | :--- | :--- | :--- |
-| **`building`** | 🏗️ Architecture & Buildings | Towers, villas, lighthouse, beach club, exchange, halls | Footprint & dimensions (`±2%`), ground alignment (`Y=0`), `Interior`, night `Emissive`, Colliders |
-| **`avatar`** | 🧑 Avatars & Humanoid Characters | Citizen avatars, VIP characters, NPCs, mascots (JELLY) | **Ready Player Me (RPM)** compatibility, **mandatory Blendshapes**, standard Humanoid rig & skeleton |
-| **`vehicle`** | 🚗 Vehicles (Land, Air, Sea) | Cars, buses, 2W/4W motorcycles, helicopters, airplanes, jetpacks, balloons, boats, tourist ships | Standardized movable mesh naming for **Unity 6**, `+Z` forward axis, driver/pilot seats, lights |
-| **`wearable`** | 👕 Wearables & Accessories | Clothing, hats, glasses, bags, jewelry, citizen NFTs | **RPM** skeleton alignment, `Attachment Anchor`, skinning weights |
-| **`urban-prop`** | 🪑 Urban Furniture & Props | Benches, streetlamps, signs, bike stations, footbridges | Lightweight polygon budget, `LOD` support, ground-level pivot |
-| **`interior-decor`** | 🛋️ Interior Decor & Furniture | Office/residential furniture, retail & gallery fixtures | Ergonomic human scale (meters), PBR materials, clean UVs |
-| **`foliage-nature`** | 🌿 Foliage & Natural Elements | Ariana Island palm trees, shrubs, flowers, rocks | Alpha/Cutout leaf optimization, Draw Call budget, `LOD` levels |
-| **`tech-gadget`** | 📱 Tech Gadgets & Robots | Phones, holographic panels, teleport gates, kiosks, drones | `Screen_Mesh` attachment points, `Emissive` displays, interactive animations |
-| **`art-sculpture`** | 🗿 Art, Sculptures & NFTs | Urban sculptures, art frames, iconic collectibles | High-fidelity geometry & 4K/KTX2 textures, standard mounting base |
-| **`modular-kit`** | 🧩 Modular Kits & Snapping Pieces | Walls, roofs, road segments, docks | Strict `Grid Snapping` (`1m`/`2m`/`4m`), seamless edge alignment |
-| **`animation-pack`** | 🎬 Avatar Animation Packs | Quick-access emotes, dances, social interactions | Full **RPM/Mixamo** rig compatibility, clip format, `Loop` & `Root Motion` |
-| **`environment-vfx`** | ✨ Environment, Lighting & VFX | Waterfalls, fountains, skyboxes, atmospheric elements | Shader/Emissive checks, texture budget, WebGL/VR FPS compliance |
-
----
-
-## 🔬 5. Specialized Standards: Avatars (RPM) & Vehicles (Unity 6)
-
-### 5.1. Mandatory Avatar Validation (`scripts/validators/avatar.py`)
-* **Ready Player Me (RPM) Rig & Skeleton:** Presence of `skins` in `glTF`/`GLB` is mandatory. Key Humanoid bones (`Hips`, `Spine`, `Spine1`, `Spine2`, `Neck`, `Head`, `Left/Right Shoulder, Arm, ForeArm, Hand`, and `Left/Right UpLeg, Leg, Foot`) are automatically validated.
-* **Mandatory Blendshapes (Morph Targets):** The head mesh (`Wolf3D_Head` or `Head`) must include `targets` covering **Oculus Visemes** (for in-world Lip-Sync such as `viseme_aa`, `viseme_O`, `viseme_sil`) and **ARKit Blendshapes**. Missing Blendshapes results in an immediate **`FAIL`**.
-* **Skinning & Optimization:** Verifies `JOINTS_0` and `WEIGHTS_0` attributes on all skinned meshes and enforces bone count limits for WebGL and Meta Quest 3.
-
-### 5.2. 10 Vehicle Subtypes for Unity 6 (`scripts/validators/vehicle.py`)
-Based on the selected **`Vehicle Subtype`** in the Issue Form, the validator verifies separated mesh/node naming for plug-and-play Unity 6 physics:
-
-| Vehicle Subtype | Mandatory Meshes / Nodes in `glTF`/`GLB` | Unity 6 Shared Standard |
-| :--- | :--- | :--- |
-| **Passenger Car (`car`)** | `Body`, `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, `Wheel_RR`, `Door_FL`, `Door_FR`, `SteeringWheel`, `Seat_Driver` | Forward `+Z`, wheels resting on `Y=0`, `Emissive` head/brake lights |
-| **Bus (`bus`)** | `Body`, `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, `Wheel_RR` (+ extra axles), `Door_Front`, `Door_Mid`, `Seat_Driver` | Separated passenger cabin & door colliders |
-| **2-Wheel Motorcycle (`motorcycle_2w`)** | `Body`, `Wheel_F`, `Wheel_R`, `Handlebar`, `Seat_Driver` | Handlebar pivot aligned to front fork steering axis |
-| **4-Wheel ATV (`atv_4w`)** | `Body`, `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, `Wheel_RR`, `Handlebar`, `Seat_Driver` | All 4 wheels separated for `WheelCollider` |
-| **Helicopter (`helicopter`)** | `Body`, `Rotor_Main`, `Rotor_Tail`, `Skids` / `LandingGear`, `Seat_Pilot` | Main & tail rotor pivots centered on rotation axes |
-| **Airplane (`airplane`)** | `Body`, `Propeller` or `Turbine_L/R`, `LandingGear_F/L/R`, `Aileron_L/R`, `Rudder`, `Seat_Pilot` | Forward `+Z` with separated control surfaces |
-| **Jetpack (`jetpack`)** | `Body`, `Thruster_L`, `Thruster_R`, `Mount_Spine` | Mount point aligned to RPM `Spine2` bone |
-| **Hot Air Balloon (`hot_air_balloon`)** | `Envelope`, `Basket`, `Burner` | Low center of mass on basket; separated burner for flame VFX |
-| **Boat (`boat`)** | `Hull`, `Propeller` / `Engine`, `Rudder`, `Helm`, `Seat_Driver` | Waterline aligned to `Y=0` |
-| **Tourist Ship (`tourist_ship`)** | `Hull`, `Deck_Main`, `Propeller_L/R`, `Rudder`, `Bridge`, `Boarding_Zone` | Separated decks and walkable corridor colliders for avatars |
-
----
-
-## 🔀 6. Dual-Track Development & Versioning (Issue-Backed vs. Self-Initiated)
-
-| Attribute | Track 1: Official Issue-Backed (`Issue-Backed`) | Track 2: Self-Initiated Citizen Derivative (`Self-Initiated`) |
-| :--- | :--- | :--- |
-| **Trigger** | Linked to an official Issue via `Closes #N` in PR | No Issue required; citizen downloads, customizes, and submits a PR |
-| **Directory & Naming** | Sequential version under Primary Owner: `BN-1000/lighthouse/v2/` | Custom directory & variant name under fork branch: `05-forked-developments/<HM-ID>/<custom-name>/<custom-variant>/` |
-| **Pricing & Ownership** | Owned by Primary Owner (`BN-1000`); priced by owner/admin | Creator includes `derivative-config.json` with `custom_pricing`, `asset_type`, and `parent_model_ref` |
-| **Validation & Merge Gate** | Core Engine + Category Plugin + Issue Contract (`±2%` dims, `HEX` colors) + `Zero-Override` | Core Engine + Category Plugin (RPM / Unity 6 Vehicle, etc.) + `parent_model_ref` & pricing check + `Zero-Override` |
-
----
-
-## 🔎 7. Live `main` Catalog, Issue Auto-Linker Bot & Local Tester
-
-* **Live Searchable Catalog (`catalog/CATALOG.md` & `catalog/catalog.json`):** Automatically rebuilt on every merge to `main` via `update-catalog.yml`, indexing all approved models with direct folder links.
-* **Issue Auto-Linker Bot (`issue-auto-linker.yml`):** Immediately verifies referenced parent models on `main` when an upgrade/fork Issue is opened, posting a comment with the **direct GitHub folder link**, a ready-to-run **`git sparse-checkout`** command to download only that folder, and a **technical summary** of the previous version.
-* **Standalone Local Desktop Tester (`MetaRang-3D-Tester.exe`):** Automatically built on Windows Runners via `build-tester-exe.yml` using the exact same Python engine as CI. Artists simply pick their model folder and paste the Issue URL to validate locally before pushing LFS files.
-
-> [!TIP]
-> **CLI Local Validation (for Developers):**
-> ```bash
-> python scripts/analyze_3d_model.py \
->   --model-dir 01-investors-assets/BN-1000/lighthouse/v1 \
->   --issue-url https://github.com/iranpsc/Model3d-Metaverse-Rang/issues/2 \
->   --write-json
-> ```
-
----
-
-## 🧪 8. Core Engine Testing Contract & Standard JSON Schemas
-
-Any field populated in the Issue Form is automatically enforced by `scripts/analyze_3d_model.py`; blank fields are marked **`SKIPPED`**:
-
-| Core Check | Enforcement Rule (`V5.0`) | If Left Blank in Issue |
-| :--- | :--- | :--- |
-| **Footprint & Dimensions (`L × W × H` in meters)** | `±2%` tolerance on real `glTF`/`GLB` Bounding Box; out-of-range = `FAIL` | `SKIPPED` |
-| **Max Polygons & Vertices (Points)** | Strict upper cap with zero tolerance; exceeding cap = `FAIL` | `SKIPPED` |
-| **Required Manager Colors (`HEX`)** | Strict perceptual matching (`CIELAB ΔE`); missing required color = `FAIL` | Logged in JSON only |
-| **Animation & Texture Specs** | Exact animation status, max texture count, resolution (`4K`/`2K`), formats (`png`/`ktx2`) | `SKIPPED` |
-| **Structure, LFS Cap & Normalization** | `<= 100MB` package cap, `>= 2` renders, auto-normalizing Persian digits & units | Always Active |
-
-<details>
-<summary><strong>View Sample <code>product-detail.json</code> (Auto-generated for Laravel Webhook)</strong></summary>
-
-```json
-{
-  "schema_version": "5.0.0",
-  "asset_type": "building",
-  "asset_classification": "01-investors-assets",
-  "primary_owner_id": "BN-1000",
-  "primary_owner_title": "Matrix Exit Fund",
-  "model_slug": "lighthouse",
-  "version": "v1",
-  "pr_metadata": {
-    "pr_number": 14,
-    "issue_number": 2,
-    "development_track": "issue-backed",
-    "creator_github": "developer-username",
-    "creator_citizen_id": "HM-2000012",
-    "identity_source": "metarang-go-microservice"
-  },
-  "license": {
-    "public_dev_license": "CC-BY-NC-SA-4.0",
-    "commercial_license": "METARANG_COMMERCIAL_3DMETA_ONLY",
-    "integrity_clause": true,
-    "parent_model_ref": null
-  },
-  "dimensions_meters": {
-    "height_m": 11.5,
-    "length_m": 7.2,
-    "width_m": 7.2,
-    "footprint_sqm": 51.84,
-    "ground_aligned": true
-  },
-  "textures": {
-    "texture_count": 6,
-    "maps": ["albedo", "normal", "roughness", "metallic", "ao", "emissive"],
-    "max_resolution": "4K",
-    "formats": ["png", "ktx2"]
-  },
-  "animation": {
-    "has_animation": true,
-    "animation_status": "baked_clips",
-    "clip_count": 2,
-    "clips": [
-      { "name": "beacon_rotation", "duration_sec": 8.0, "loop": true },
-      { "name": "warning_light_pulse", "duration_sec": 2.5, "loop": true }
-    ]
-  },
-  "colors": {
-    "dominant_hex": ["#F8FAFC", "#DC2626", "#334155"],
-    "color_distribution_pct": { "#F8FAFC": 52, "#DC2626": 28, "#334155": 20 }
-  },
-  "analysis_standards": {
-    "triangle_count": 46800,
-    "vertex_count": 24150,
-    "mesh_count": 4,
-    "material_count": 3,
-    "has_uv": true
-  },
-  "preview_images": ["renders/front.png", "renders/perspective.png"],
-  "zone": "Ariana Island"
-}
-```
-
-</details>
-
-<details>
-<summary><strong>View Sample <code>derivative-config.json</code> (Self-Initiated Citizen PR with Custom Pricing)</strong></summary>
-
-```json
-{
-  "asset_type": "building",
-  "parent_model_ref": "01-investors-assets/BN-1000/lighthouse/v1",
-  "creator_citizen_id": "HM-2000085",
-  "custom_variant_name": "neon-cyberpunk-edition",
-  "custom_pricing": {
-    "currency": "PSC",
-    "amount": 2500,
-    "marketplace": "3DMeta-Shop"
-  }
-}
-```
-
-</details>
-
-<details>
-<summary><strong>View Sample <code>owners.json</code> (Auto-Synced via Laravel Queue Worker After Purchase)</strong></summary>
-
-```json
-{
-  "model_path": "01-investors-assets/BN-1000/lighthouse/v1",
-  "primary_owner_id": "BN-1000",
-  "license_policy": "DUAL_CC_BY_NC_SA_4_0_AND_3DMETA_COMMERCIAL",
-  "total_owners": 2,
-  "owners": [
-    {
-      "citizen_id": "HM-2000045",
-      "acquired_at": "2026-11-20T18:30:00Z",
-      "order_id": "3DMETA-98412",
-      "usage_rights": "METARANG_WORLD_DEPLOYMENT"
-    },
-    {
-      "citizen_id": "HM-2000085",
-      "acquired_at": "2026-11-20T19:45:00Z",
-      "order_id": "3DMETA-98419",
-      "usage_rights": "METARANG_WORLD_DEPLOYMENT"
-    }
-  ]
-}
-```
-
-</details>
-
----
-
-## 🔒 9. Zero-Override `main` Lock & Repository Governance
-
-* **`Zero-Override` (`enforce_admins: true`):** Merging to `main` is strictly blocked for everyone—including admins—unless `pre-merge-3d-analysis` passes and manager approval is granted.
-* **Git Standards:** All commits and PR titles must follow **Conventional Commits**, and binary 3D files must use **Git LFS** (max 100MB per version).
-* **Citizen Identity:** Contributors must link their GitHub account and social profiles in the **"About Me"** section on `metarang.com` so published assets automatically credit their Citizen ID.
-
----
-
-## 🗺️ 10. Implementation Roadmap (7 Phases - V5.0)
-
-| Phase | Deliverables & Milestones | Status |
-| :---: | :--- | :---: |
-| **1** | Finalize comprehensive executive specification (`MR-3D-EXEC-V5.0.docx`) | ✅ Completed |
-| **2** | Bilingual `README.md` (V5.0), `schemas/category-registry.json`, 12 Issue Templates, Dual-Track PR Template & Dual `LICENSE` | 🔄 In Progress |
-| **3** | Live `main` catalog (`catalog/`) & Issue Auto-Linker Bot (`issue-auto-linker.yml`) | ⏳ Queued |
-| **4** | Upgrade Core Engine to plugin architecture + 12 specialized validators (`avatar.py` RPM/Blendshapes, `vehicle.py` 10 Unity 6 subtypes) + `MetaRang-3D-Tester.exe` | ⏳ Queued |
-| **5** | Enforce `Zero-Override` Branch Protection on `main` & run live end-to-end test on `BN-1000/lighthouse/v1` | ⏳ Queued |
-| **6** | Auto-Deploy Action (`HMAC Webhook + 3x Retry`), Laravel receiver endpoint & Queue Worker for `owners.json` | ⏳ Queued |
-| **7** | Live Golang microservice integration for "About Me" + 12-category analytics filters & dashboard in `3DMeta-Shop-Object-3D-Frontend` | ⏳ Queued |
-
-</div>
-
----
----
-
-<a id="-مستندات-فارسی"></a>
-<div dir="rtl">
-
-# 🇮🇷 مستندات فارسی (`MR-3D-EXEC-V5.0`)
-
-> [!IMPORTANT]
-> **سیاست لایسنس دوگانه (مخزن عمومی + حفاظت تجاری انحصاری):**
-> این مخزن به‌صورت **عمومی (Public)** نگهداری می‌شود تا طراحان، توسعه‌دهندگان و کارآموزان بتوانند مدل‌ها را دانلود، بررسی، فورک و توسعه دهند و در قالب Pull Request ثبت کنند (**تحت لایسنس `CC BY-NC-SA 4.0` — صرفاً غیرتجاری**).
-> هرگونه **بهره‌برداری تجاری یا عملیاتی** صرفاً پس از خرید لایسنس از **سامانه سه‌بعدی متا** (`3DMeta-Shop-Object-3D`) و ثبت خودکار شناسه شهروندی خریدار در دیتابیس سامانه و فایل `owners.json` درون دایرکتوری همان محصول مجاز است.
-
-> [!CAUTION]
-> **بند صیانت از اعتبار زیرساخت + قفل مطلق شاخه `main` (`Zero-Override`):**
-> ۱. هرگونه استفاده تخریبی، انتشار نسخه‌های مخدوش به نام متارنگ یا اقداماتی که اعتبار مدل، مالک اصلی (مانند `BN-1000`) یا زیرساخت متارنگ را زیر سؤال ببرد، نقض صریح لایسنس و پیگردپذیر است.
-> ۲. روی شاخه `main` تنظیمات **`enforce_admins: true` (Zero-Override)** فعال است؛ هیچ‌کس—حتی مدیران مخزن—حق Override و Merge کردن Pull Request دارای خطای تحلیل را ندارد.
-
-## 📑 فهرست مطالب
-
-- [۱. چشم‌انداز و پنج ستون پایداری](#-۱-چشمانداز-و-پنج-ستون-پایداری)
-- [۲. معماری یکپارچه اکوسیستم و چرخه اتوماسیون دوطرفه](#-۲-معماری-یکپارچه-اکوسیستم-و-چرخه-اتوماسیون-دوطرفه)
-- [۳. ساختار دایرکتوری مرکزی (۵ شاخه مالکیتی + ۳ لایه سیستمی)](#-۳-ساختار-دایرکتوری-مرکزی-۵-شاخه-مالکیتی--۳-لایه-سیستمی)
-- [۴. معماری پلاگین‌محور و طبقه‌بندی فوق‌تخصصی ۱۲گانه](#-۴-معماری-پلاگینمحور-و-طبقهبندی-فوقتخصصی-۱۲گانه)
-- [۵. استانداردهای تخصصی آواتار (RPM) و وسایل نقلیه (Unity 6)](#-۵-استانداردهای-تخصصی-آواتار-rpm-و-وسایل-نقلیه-unity-6)
-- [۶. مدل دوزنجیره‌ای توسعه و نسخه‌گذاری (با ایشو / بدون ایشو)](#-۶-مدل-دوزنجیرهای-توسعه-و-نسخهگذاری-با-ایشو--بدون-ایشو)
-- [۷. کاتالوگ زنده `main`، ربات لینک‌ساز ایشو و ابزار تست محلی](#-۷-کاتالوگ-زنده-main-ربات-لینکساز-ایشو-و-ابزار-تست-محلی)
-- [۸. قرارداد تست هسته مشترک و نمونه فایل‌های JSON](#-۸-قرارداد-تست-هسته-مشترک-و-نمونه-فایلهای-json)
-- [۹. قفل مطلق `main` و حکمرانی مخزن](#-۹-قفل-مطلق-main-و-حکمرانی-مخزن)
-- [۱۰. نقشه راه پیاده‌سازی (۷ فاز نسخه ۵.۰)](#-۱۰-نقشه-راه-پیادهسازی-۷-فاز-نسخه-۵۰)
-
----
-
-## 🎯 ۱. چشم‌انداز و پنج ستون پایداری
-
-مخزن **`Model3d-Metaverse-Rang`** بر پایه سند اجرایی **`MR-3D-EXEC-V5.0`** به‌عنوان قلب تپنده تولید، ممیزی فنی، نسخه‌گذاری و انتشار خودکار دارایی‌های سه‌بعدی در **متاورس رنگ (MetaRang)** و **جزیره آریانا** طراحی شده است و پنج ستون کلیدی زیر را به‌صورت پایدار و بدون خطای انسانی پشتیبانی می‌کند:
-
-| ستون راهبردی | مأموریت و سازوکار اجرایی در نسخه ۵.۰ |
-| :--- | :--- |
-| **۱. بستر سفارشات سه‌بعدی** | ثبت دقیق سفارش‌های سازمانی، سرمایه‌گذاری (مانند صندوق خروج از ماتریکس `BN-1000`) و شهری از طریق **۱۲ فرم تخصصی Issue** با قرارداد تست خودکار. |
-| **۲. مارکت‌پلیس دقیق (سامانه سه‌بعدی متا)** | عرضه انحصاری حقوق تجاری در **Laravel API** و **Next.js**، پشتیبانی از **قیمت‌گذاری مستقل شهروندان** در توسعه‌های شخصی و ثبت معکوس خریداران در `owners.json`. |
-| **۳. کارگاه‌های کارآموزی و توسعه** | عمومی ماندن مخزن جهت آموزش، دانلود و مشارکت واقعی کارآموزان و توسعه‌دهندگان با اتصال حساب گیت‌هاب و شبکه‌های اجتماعی در بخش **«درباره من»** (از طریق میکروسرویس **Golang**). |
-| **۴. مرکز تحلیل داده‌های سه‌بعدی** | استخراج خودکار شناسنامه فنی (`product-detail.json`) شامل ابعاد واقعی به متر، متراژ، پالیگان، پوینت/ورتکس، تکسچرها، انیمیشن، پالت `HEX`، ریگ RPM و ساختار مش‌های وسایل نقلیه. |
-| **۵. مهندسی اتوماسیون پلاگین‌محور** | هسته واحد برای CI و ابزار دسکتاپ **`MetaRang-3D-Tester.exe`**، قفل مطلق `Zero-Override`، کاتالوگ زنده، ربات لینک‌ساز ایشو و صف همگام‌سازی `owners.json`. |
-
----
-
-## 🔄 ۲. معماری یکپارچه اکوسیستم و چرخه اتوماسیون دوطرفه
-
-</div>
+### 2.2 Spatial Runtime & Governance Interaction Sequence
 
 ```mermaid
-flowchart LR
-    A[ثبت Issue در یکی از ۱۲ دسته\nیا توسعه مستقل شهروند بدون Issue] --> B[دانلود مدل مرجع از کاتالوگ زنده\nو تست محلی با MetaRang-3D-Tester.exe]
-    B --> C[ارسال Pull Request\nبا Closes #N یا derivative-config.json]
-    C --> D{اکشن تحلیل پیش از Merge\nCore Engine + Category Plugin}
-    D -- FAIL --> E[مسدودسازی Merge\nZero-Override + گزارش دقیق خطا]
-    D -- PASS --> F[تایید مدیر پس از مشاهده\nلیست و گزارش تحلیل]
-    F --> G[اکشن دیپلوی + آپدیت کاتالوگ\nHMAC Webhook + Commit SHA + 3x Retry]
-    G --> H[(بکند Laravel\n3DMeta-Shop-Object-3D)]
-    H --> I[انتشار در فرانت Next.js\n3DMeta-Shop-Object-3D-Frontend]
-    I --> J[خرید محصول توسط شهروند]
-    J --> K[Laravel Queue Worker\nثبت ترتیبی بدون Merge Conflict]
-    K --> L[آپدیت خودکار owners.json\nدر دایرکتوری مدل روی Git]
+sequenceDiagram
+    participant Artist as 3D Artist (Citizen)
+    participant CI as ci-actions@v2 (gate-3d-v5-analysis)
+    participant Analyzer as analyze_3d_model.py
+    participant Webhook as deploy_webhook.py
+    participant Shop as shop-3d-api (Laravel 13)
+    Artist->>CI: Open PR with model.glb + textures/ + renders/
+    CI->>Analyzer: Run GLB geometry, CIELAB Delta-E & category plugin checks
+    Analyzer-->>CI: PASS/FAIL Markdown report + product-detail.json
+    CI->>Webhook: On merge to main, dispatch model.published (HMAC-SHA256 + commit_sha)
+    Webhook->>Shop: POST THREEDMETA_WEBHOOK_URL (3x exponential backoff)
+    Shop-->>Webhook: HTTP 200 OK (Marketplace SKU synchronized)
 ```
-
-<div dir="rtl">
-
-### استک فنی و سامانه‌های متصل
-
-| مؤلفه اکوسیستم | فناوری / استک | آدرس مرجع | نقش در چرخه |
-| :--- | :--- | :--- | :--- |
-| **مخزن مرکزی مدل‌های سه‌بعدی** | Git LFS + Python Plugins + GitHub Actions | [`iranpsc/Model3d-Metaverse-Rang`](https://github.com/iranpsc/Model3d-Metaverse-Rang) | نگهداری فایل‌ها، تست پلاگین‌محور، کاتالوگ زنده، `product-detail.json` و `owners.json` |
-| **بکند سامانه سه‌بعدی متا** | **Laravel API** + Queue Worker | [`iranpsc/3DMeta-Shop-Object-3D`](https://github.com/iranpsc/3DMeta-Shop-Object-3D) | دریافت Webhook امضاشده، دیتابیس و فیلترها، قیمت‌گذاری، خرید و صف همگام‌سازی `owners.json` |
-| **فرانت‌اند سامانه سه‌بعدی متا** | **Next.js** | [`iranpsc/3DMeta-Shop-Object-3D-Frontend`](https://github.com/iranpsc/3DMeta-Shop-Object-3D-Frontend) | کاتالوگ ۱۲گانه، دیتیل جنریت‌شده، فیلترهای ابعاد/رنگ/انیمیشن/آواتار/وسایل نقلیه و خرید |
-| **سرویس هویت شهروندی («درباره من»)** | **Golang Microservice** (با آداپتور Fallback) | `metarang.com` / `world.metarang.com` | نگاشت ضدجعل حساب گیت‌هاب و شبکه‌های اجتماعی به **شناسه شهروندی** |
 
 ---
 
-## 🗂️ ۳. ساختار دایرکتوری مرکزی (۵ شاخه مالکیتی + ۳ لایه سیستمی)
+## 3. Codebase Anatomy & Complete Exported Symbols Matrix
 
-نام دایرکتوری مالک (مانند `BN-1000` برای **صندوق خروج از ماتریکس**) بیانگر **مالک اصلی مدل** است و تمامی فایل‌های هر نسخه در پوشه‌ای با پیشوند `v` (`v1`, `v2`, ...) تجمیع می‌شوند:
-
-</div>
+### 3.1 Verified Repository Directory Layout
 
 ```text
-Model3d-Metaverse-Rang/
-├── 01-investors-assets/                 # دارایی‌های سرمایه‌گذاران و سرمایه‌گذاری‌های متارنگ
-│   └── BN-1000/                         # شناسه مالک اصلی (صندوق خروج از ماتریکس)
-│       ├── lighthouse/                  # فانوس دریایی جزیره آریانا
-│       │   ├── v1/                      # تجمیع کامل فایل‌های نسخه ۱
-│       │   │   ├── lighthouse.gltf      # یا .glb (تحت Git LFS - سقف ۱۰۰ مگابایت)
-│       │   │   ├── lighthouse.bin
-│       │   │   ├── textures/            # تکسچرهای PBR (4K / KTX2 / PNG)
-│       │   │   ├── renders/             # حداقل ۲ تصویر رندر برای تحلیل رنگ و دیتیل
-│       │   │   ├── product-detail.json  # خروجی خودکار دیتیل مدل برای Webhook
-│       │   │   └── owners.json          # ثبت خودکار شناسه شهروندی خریداران پس از خرید
-│       │   └── v2/                      # ارتقای رسمی مبتنی بر Issue
-│       ├── beach-club/v1/               # کلوپ ساحلی جزیره آریانا
-│       ├── exchange/v1/                 # ساختمان صرافی جزیره آریانا
-│       ├── diving-station/v1/           # ایستگاه غواصی جزیره آریانا
-│       ├── surfing-station/v1/          # ایستگاه موج‌سواری جزیره آریانا
-│       └── teleport-gate/v1/            # دروازه تله‌پورت جزیره آریانا
-├── 02-companies-holdings/               # دارایی‌های شرکت‌ها و هلدینگ‌ها (<HOLDING-ID>/<slug>/v1/)
-├── 03-citizen-creations/                # محصولات مستقل شهروندان (<HM-CITIZEN-ID>/<slug>/v1/)
-├── 04-metarang-core-assets/             # دارایی‌های پایه و زیرساختی متارنگ (<category>/<slug>/v1/)
-├── 05-forked-developments/              # توسعه‌های شخصی/فورک‌شده شهروندان (<HM-ID>/<custom-name>/<custom-variant>/)
-├── catalog/                             # [سیستمی] کاتالوگ زنده و قابل جستجوی مدل‌های روی main
-│   ├── CATALOG.md                       # جدول قابل جستجو با لینک مستقیم دایرکتوری و دانلود
-│   └── catalog.json                     # دیتابیس سبک برای ربات ایشو و اپلیکیشن دسکتاپ
-├── schemas/                             # [سیستمی] رجیستری ۱۲ دسته و قوانین استاندارد
-│   └── category-registry.json           # نقطه واحد افزودن دسته‌های جدید بدون تغییر هسته
+assets-3d-models/
+├── 01-investors-assets/             # Tier 1: Investor & Strategic Partner 3D Models
+├── 02-companies-holdings/           # Tier 2: Corporate & Branded Spaces
+├── 03-citizen-creations/            # Tier 3: Citizen UGC Submissions
+├── 04-metarang-core-assets/         # Tier 4: Core MetaRang Infrastructure Models
+├── 05-forked-developments/          # Tier 5: Self-Initiated Derivative Variants
+├── schemas/
+│   ├── category-registry.json       # 12 Asset Categories + 10 Unity 6 Vehicle Subtypes
+│   └── derivative-config.schema.json# JSON Schema Draft 2020-12 for derivative pricing/refs
 ├── scripts/
-│   ├── analyze_3d_model.py              # هسته مشترک تحلیلگر (Core Engine)
-│   └── validators/                      # پلاگین‌های تخصصی تست برای هر ۱۲ دسته (building.py, avatar.py, vehicle.py, ...)
-├── tools/
-│   └── metarang_3d_tester_gui.py        # سورس اپلیکیشن دسکتاپ MetaRang-3D-Tester.exe
-└── .github/
-    ├── ISSUE_TEMPLATE/                  # ۱۲ تمپلیت فرم تخصصی + config.yml
-    ├── PULL_REQUEST_TEMPLATE.md         # قالب PR دوزنجیره‌ای
-    └── workflows/                       # pre-merge-analysis, issue-auto-linker, update-catalog, auto-deploy, build-exe
+│   ├── analyze_3d_model.py          # 686-LOC GLB/glTF parser, CIELAB Delta-E & texture auditor
+│   ├── deploy_webhook.py            # HMAC-SHA256 signed 3x retry dispatcher to shop-3d-api
+│   ├── generate_catalog.py          # Builds catalog/catalog.json & catalog/CATALOG.md
+│   ├── validators/                  # avatar.py, building.py, vehicle.py, generic.py
+│   ├── apply-branch-protection.sh   # Zero-Override main branch protection script
+│   └── build-windows-exe.ps1        # PyInstaller packaging for MetaRang-3D-Tester-V5.exe
+├── tools/metarang_3d_tester_gui.py  # Offline desktop Tkinter validator GUI for 3D artists
+├── catalog/                         # catalog.json & CATALOG.md
+├── .gitattributes                   # Git LFS tracking (.glb/.gltf/.bin/.fbx/.blend/.ktx2/.png/.jpg/.webp/.exr/.hdr)
+└── .github/ISSUE_TEMPLATE/          # 12 specialized category YAML forms (01-building..12-environment-vfx)
 ```
 
-<div dir="rtl">
+### 3.2 Exported Symbols & Protocol Surface (AST Ground-Truth)
 
----
+Full `35`-symbol snapshot is archived in `WORLD-OF-METARANG/code-graph/snapshots/repos/assets-3d-models.symbols.json`:
 
-## 🧩 ۴. معماری پلاگین‌محور و طبقه‌بندی فوق‌تخصصی ۱۲گانه
-
-برای تضمین پایداری هنگام توسعه آینده، زیرساخت به دو لایه تفکیک شده است: **هسته مشترک (`Core Engine`)** و **۱۲ پلاگین تخصصی** که از طریق فایل مرکزی `schemas/category-registry.json` و برچسب خودکار ایشو (`type:<category>`) بارگذاری می‌شوند. هر دسته در منوی **New Issue** دارای یک تمپلیت واحد با Dropdown انتخاب نوع عملیات (`ساخت جدید` / `ارتقای نسخه رسمی v2` / `فورک و توسعه متفاوت`) است:
-
-| کد دسته (`asset_type`) | عنوان تمپلیت در New Issue | زیرمجموعه‌های کلیدی در متارنگ | تست‌های اختصاصی پلاگین (علاوه بر هسته مشترک) |
-| :--- | :--- | :--- | :--- |
-| **`building`** | 🏗️ سازه، معماری و ساختمان | برج، ویلا، فانوس، کلوپ ساحلی، صرافی، تالار، دانشگاه متارنگ | متراژ و ابعاد (`±2%`)، تراز کف (`Y=0`)، فضای داخلی (`Interior`)، نور شب (`Emissive`)، Collider |
-| **`avatar`** | 🧑 آواتار و کاراکتر انسانی | آواتار شهروندان، کاراکترهای VIP، NPC و مسکات‌ها (JELLY) | **سازگاری کامل Ready Player Me (RPM)**، **الزام Blendshapes**، ریگ و اسکلت استاندارد |
-| **`vehicle`** | 🚗 وسایل نقلیه (زمینی/هوایی/دریایی) | خودرو، اتوبوس، موتور ۲ و ۴ چرخ، هلیکوپتر، هواپیما، جت‌پک، بالن، قایق، کشتی توریستی | تفکیک نام استاندارد مش‌های متحرک در **Unity 6**، محور جلو `+Z`، صندلی راننده/خلبان، چراغ‌ها |
-| **`wearable`** | 👕 پوشاک، کفش و اکسسوری آواتار | لباس، کلاه، عینک، کیف، جواهرات و آیتم‌های NFT شهروندی | انطباق با اسکلت **RPM**، تراز نقطه اتصال (`Attachment Anchor`)، وزن‌دهی Skinning |
-| **`urban-prop`** | 🪑 مبلمان و المان‌های شهری | نیمکت، تیر چراغ، تابلو، ایستگاه دوچرخه، پل عابر | بودجه پلیگون سبک، پشتیبانی `LOD`، تراز Pivot روی کف برای چیدمان انبوه |
-| **`interior-decor`** | 🛋️ دکوراسیون داخلی و اثاثیه | مبلمان اداری و مسکونی، تجهیزات فروشگاهی و گالری | مقیاس ارگونومیک انسانی (متر)، متریال‌های PBR دقیق، عدم تداخل UV |
-| **`foliage-nature`** | 🌿 گیاهان، درختان و طبیعت | نخل‌های جزیره آریانا، بوته‌ها، گل‌آرایی، صخره | بهینه‌سازی Alpha/Cutout برگ‌ها، کنترل Draw Call، سطوح `LOD` |
-| **`tech-gadget`** | 📱 گجت‌ها، تجهیزات هوشمند و ربات | موبایل، پنل هولوگرافیک، دروازه تله‌پورت، کیوسک، پهپاد | مش نمایشگر (`Screen_Mesh`)، متریال `Emissive`، انیمیشن تعاملی |
-| **`art-sculpture`** | 🗿 آثار هنری، مجسمه و NFT | مجسمه‌های شهری، تابلوها، المان‌های نمادین و کلکسیونی | اولویت کیفیت هندسی و تکسچر 4K/KTX2، پایه نصب استاندارد |
-| **`modular-kit`** | 🧩 پک‌های ماژولار و قطعه‌ای | دیوارها، سقف‌ها، قطعات جاده و اسکله | انطباق دقیق روی شبکه مختصات (`Grid Snapping: 1m/2m/4m`) و پیوستگی لبه‌ها |
-| **`animation-pack`** | 🎬 پکیج‌های انیمیشن آواتار | انیمیشن‌های دسترسی سریع، رقص و تعاملات اجتماعی | سازگاری کامل با ریگ **RPM/Mixamo**، فرمت کلیپ‌ها، وضعیت `Loop` و `Root Motion` |
-| **`environment-vfx`** | ✨ محیط، نورپردازی و افکت سه‌بعدی | آبشار، فواره، اسکای‌باکس و المان‌های اتمسفریک | بررسی Shader/Emissive، مصرف بهینه تکسچر و حفظ FPS در WebGL/VR |
-
----
-
-## 🔬 ۵. استانداردهای تخصصی آواتار (RPM) و وسایل نقلیه (Unity 6)
-
-### ۵.۱. استاندارد الزامی آواتار (`scripts/validators/avatar.py`)
-* **ریگ‌بندی و اسکلت Ready Player Me (RPM):** وجود ساختار `skins` در فایل `glTF`/`GLB` الزامی است. استخوان‌های کلیدی Humanoid شامل `Hips`، `Spine`، `Spine1`، `Spine2`، `Neck`، `Head`، دست‌ها (`Left/Right Shoulder, Arm, ForeArm, Hand`) و پاها (`Left/Right UpLeg, Leg, Foot`) به‌صورت خودکار اعتبارسنجی می‌شوند.
-* **الزام قطعی Blendshapes (Morph Targets):** مش سر (`Wolf3D_Head` یا `Head`) باید دارای `targets` باشد و کلیدهای استاندارد **Oculus Visemes** (برای Lip-Sync صوتی در متارنگ مانند `viseme_aa`, `viseme_O`, `viseme_sil`) و **ARKit Blendshapes** را پوشش دهد. نبود Blendshapes برابر با **`FAIL`** است.
-* **وزن‌دهی و بهینه‌سازی:** وجود `JOINTS_0` و `WEIGHTS_0` روی تمامی مش‌های متصل به اسکلت و رعایت سقف تعداد استخوان‌ها برای اجرای روان در WebGL و Meta Quest 3.
-
-### ۵.۲. استاندارد ۱۰ زیرنوع وسایل نقلیه در Unity 6 (`scripts/validators/vehicle.py`)
-اکشن تحلیلگر بر اساس فیلد **`Vehicle Subtype`** در ایشو، تفکیک و نام‌گذاری استاندارد مش‌ها/Nodeهای متحرک را برای اتصال مستقیم به فیزیک Unity 6 بررسی می‌کند:
-
-| زیرنوع (`Vehicle Subtype`) | مش‌ها / Nodeهای الزامی در `glTF`/`GLB` | استاندارد فنی مشترک Unity 6 |
+| Symbol / Service | Kind | Source File & Line |
 | :--- | :--- | :--- |
-| **خودرو سواری (`car`)** | `Body`, `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, `Wheel_RR`, `Door_FL`, `Door_FR`, `SteeringWheel`, `Seat_Driver` | محور جلو `+Z`، کف چرخ‌ها روی `Y=0`، متریال `Emissive` چراغ‌ها |
-| **اتوبوس (`bus`)** | `Body`, `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, `Wheel_RR` (+ محور اضافی), `Door_Front`, `Door_Mid`, `Seat_Driver` | تفکیک کابین مسافران و Collider درب‌ها |
-| **موتور دوچرخ (`motorcycle_2w`)** | `Body`, `Wheel_F`, `Wheel_R`, `Handlebar`, `Seat_Driver` | Pivot فرمان دقیقاً روی محور چرخش دوشاخه جلو |
-| **موتور چهارچرخ (`atv_4w`)** | `Body`, `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, `Wheel_RR`, `Handlebar`, `Seat_Driver` | تفکیک کامل ۴ چرخ برای `WheelCollider` |
-| **هلیکوپتر (`helicopter`)** | `Body`, `Rotor_Main`, `Rotor_Tail`, `Skids` / `LandingGear`, `Seat_Pilot` | Pivot روتور اصلی و دم دقیقاً در مرکز محور چرخش |
-| **هواپیما (`airplane`)** | `Body`, `Propeller` یا `Turbine_L/R`, `LandingGear_F/L/R`, `Aileron_L/R`, `Rudder`, `Seat_Pilot` | محور جلو `+Z` و تفکیک سطوح کنترلی پرواز |
-| **جت‌پک (`jetpack`)** | `Body`, `Thruster_L`, `Thruster_R`, `Mount_Spine` | تراز نقطه اتصال با استخوان `Spine2` آواتار RPM |
-| **بالن (`hot_air_balloon`)** | `Envelope`, `Basket`, `Burner` | مرکز ثقل پایین روی سبد و تفکیک مشعل برای افکت شعله |
-| **قایق (`boat`)** | `Hull`, `Propeller` / `Engine`, `Rudder`, `Helm`, `Seat_Driver` | خط آبخور (`Waterline`) تراز شده روی محور `Y=0` |
-| **کشتی توریستی (`tourist_ship`)** | `Hull`, `Deck_Main`, `Propeller_L/R`, `Rudder`, `Bridge`, `Boarding_Zone` | تفکیک عرشه‌ها و Collider راهروها برای تردد آواتارها |
+| `MetaRang Unified Governance & CI` | `workflow` | `.github/workflows/metarang-core.yml:5` |
+| `load_category_registry` | `function` | `scripts/analyze_3d_model.py:47` |
+| `normalize_text` | `function` | `scripts/analyze_3d_model.py:59` |
+| `parse_numeric_spec` | `function` | `scripts/analyze_3d_model.py:68` |
+| `parse_single_int` | `function` | `scripts/analyze_3d_model.py:84` |
+| `parse_hex_list` | `function` | `scripts/analyze_3d_model.py:93` |
+| `parse_texture_specs` | `function` | `scripts/analyze_3d_model.py:101` |
+| `fetch_github_issue` | `function` | `scripts/analyze_3d_model.py:120` |
+| `detect_asset_type_from_labels` | `function` | `scripts/analyze_3d_model.py:137` |
+| `parse_issue_body` | `function` | `scripts/analyze_3d_model.py:155` |
+| `load_gltf_json` | `function` | `scripts/analyze_3d_model.py:200` |
+| `inspect_gltf` | `function` | `scripts/analyze_3d_model.py:215` |
+| `hex_to_rgb` | `function` | `scripts/analyze_3d_model.py:289` |
+| `rgb_to_lab` | `function` | `scripts/analyze_3d_model.py:294` |
+| `delta_e` | `function` | `scripts/analyze_3d_model.py:311` |
+| `extract_colors_from_renders` | `function` | `scripts/analyze_3d_model.py:317` |
+| `inspect_textures` | `function` | `scripts/analyze_3d_model.py:340` |
+| `resolve_citizen_identity` | `function` | `scripts/analyze_3d_model.py:359` |
+| `check_with_tolerance` | `function` | `scripts/analyze_3d_model.py:376` |
+| `analyze_model_directory` | `function` | `scripts/analyze_3d_model.py:380` |
+| `render_markdown_report` | `function` | `scripts/analyze_3d_model.py:605` |
+| `main` | `function` | `scripts/analyze_3d_model.py:634` |
+| `send_webhook` | `function` | `scripts/deploy_webhook.py:23` |
+| `main` | `function` | `scripts/deploy_webhook.py:61` |
+| `load_json_safe` | `function` | `scripts/generate_catalog.py:28` |
 
 ---
 
-## 🔀 ۶. مدل دوزنجیره‌ای توسعه و نسخه‌گذاری (با ایشو / بدون ایشو)
+## 4. Contracts, Protocols & Cross-Repo Bindings Verification
 
-| ویژگی | مسیر ۱: توسعه رسمی مبتنی بر ایشو (`Issue-Backed`) | مسیر ۲: توسعه مستقل شهروند بدون ایشو (`Self-Initiated`) |
+### 4.1 Cross-Repository Contract Verification Matrix
+
+| Peer Repository / Contract | Protocol / Interface | Audit Verification Status |
 | :--- | :--- | :--- |
-| **شرط شروع** | ثبت Issue در یکی از ۱۲ دسته و اتصال در PR با `Closes #N` | بدون نیاز به Issue؛ دانلود مدل مرجع، توسعه و ارسال PR |
-| **نام‌گذاری دایرکتوری** | نسخه ترتیبی داخل پوشه مالک اصلی: `BN-1000/lighthouse/v2/` | نام دایرکتوری و نسخه کاملاً دلخواه طراح در شاخه فورک: `05-forked-developments/<HM-ID>/<custom-name>/<custom-variant>/` |
-| **قیمت‌گذاری و مالکیت** | تحت مالکیت اصلی دایرکتوری (`BN-1000`) و قیمت‌گذاری مالک | ثبت فایل `derivative-config.json` توسط طراح شامل `custom_pricing`، `asset_type` و `parent_model_ref` |
-| **قواعد تست و قفل Merge** | هسته مشترک + پلاگین دسته + قرارداد دقیق ایشو (`±2%` ابعاد، رنگ `HEX`) + `Zero-Override` | هسته مشترک + پلاگین تخصصی دسته (RPM / Unity 6 Vehicle و...) + اعتبارسنجی `parent_model_ref` و قیمت + `Zero-Override` |
+| `shop-3d-api` | `deploy_webhook.py` (`X-MetaRang-Signature-256`, `X-MetaRang-Idempotency-Key`, `schema 5.0.0`) | VERIFIED (HTTPS allowlist hardening queued in `MR-A3D-02`) |
+| `world-3d-client` | Unity 6 vehicle node names (`Wheel_FL..RR`, `SteeringWheel`, `Rotor_Main`) & RPM avatar bones | VERIFIED (KTX2 binary header check queued in `MR-A3D-01`) |
+| `schemas/category-registry.json` | 12-Category validator plugin mapping | DRIFT (`SEC-A3D-01`: 9 categories reference uncreated modules routed to `generic.py`) |
+| `ci-actions@v2` | `domain-pr-gates / gate-3d-v5-analysis` | VERIFIED (`analyze_3d_model.py` + `requirements.txt` Pillow `>=10.0.0`) |
+
+### 4.2 Canonical Integration & Protocol Usage Snippet
+
+```python
+# scripts/analyze_3d_model.py & scripts/deploy_webhook.py (MR-3D-EXEC-V5.0)
+# Local pre-PR validation of a 3D model directory against its linked GitHub Issue contract:
+#   python3 scripts/analyze_3d_model.py \
+#     --model-dir 01-investors-assets/BN-1000/ariana-lighthouse/v1 \
+#     --issue-url https://github.com/WORLD-OF-METARANG/assets-3d-models/issues/15
+#
+# Signed webhook dispatch (performed post-merge by CI):
+#   THREEDMETA_WEBHOOK_URL=https://api.model3d.ir/api/webhooks/github-3d \
+#   THREEDMETA_WEBHOOK_SECRET=<hmac-secret> \
+#   python3 scripts/deploy_webhook.py --model-dir <path> --commit-sha <sha>
+```
 
 ---
 
-## 🔎 ۷. کاتالوگ زنده `main`، ربات لینک‌ساز ایشو و ابزار تست محلی
+## 5. Exact Install, Sync, Build & Local Verification Commands
 
-* **کاتالوگ زنده خودکار (`catalog/CATALOG.md` و `catalog/catalog.json`):** پس از هر Merge روی `main`، اکشن `update-catalog.yml` فهرست قابل جستجوی کل مدل‌های تاییدشده (با شناسه، دسته، مالک، نسخه و لینک مستقیم پوشه) را به‌روزرسانی می‌کند.
-* **ربات لینک‌ساز خودکار ایشو (`issue-auto-linker.yml`):** به محض ثبت ایشو برای توسعه یک مدل قبلی، ربات وجود مدل مرجع روی `main` را تایید کرده و کامنتی شامل **لینک مستقیم پوشه**، **دستور آماده `git sparse-checkout` برای دانلود سریع فقط همان پوشه** و **خلاصه فنی نسخه قبلی** ثبت می‌کند.
-* **ابزار تست محلی مدل‌ساز (`MetaRang-3D-Tester.exe`):** اپلیکیشن دسکتاپ مستقل ویندوز (ساخته‌شده خودکار از طریق Workflow `build-tester-exe.yml`) با همان هسته پایتون CI. مدل‌ساز صرفاً مسیر پوشه مدل و لینک ایشو را وارد می‌کند تا پیش از آپلود فایل‌های سنگین Git LFS، تمامی خطاها را روی سیستم خودش شناسایی و رفع کند.
+```bash
+# 1. Install Python 3.12 dependency
+python3 -m pip install -r requirements.txt
+
+# 2. Compile-check all 9 Python scripts & validate both JSON Schemas
+python3 -m py_compile scripts/analyze_3d_model.py scripts/deploy_webhook.py   scripts/generate_catalog.py scripts/validators/*.py tools/metarang_3d_tester_gui.py
+python3 -m json.tool schemas/category-registry.json > /dev/null
+python3 -m json.tool schemas/derivative-config.schema.json > /dev/null
+
+# 3. Inspect CLI usage (offline GUI launches via python3 tools/metarang_3d_tester_gui.py)
+python3 scripts/analyze_3d_model.py --help
+python3 scripts/deploy_webhook.py --help
+```
 
 ---
 
-## 🧪 ۸. قرارداد تست هسته مشترک و نمونه فایل‌های JSON
+## 6. Environment, Build Targets & Runtime Configuration Matrix
 
-هر فیلدی که در فرم Issue مقداردهی شود توسط هسته مشترک (`scripts/analyze_3d_model.py`) تست می‌شود و فیلدهای خالی وضعیت **`SKIPPED`** می‌گیرند:
-
-| معیار تست در هسته مشترک | قانون تلورانس / سخت‌گیری مصوب (`V5.0`) | در صورت خالی بودن در ایشو |
+| Config Key / Target | Scope / Plane | Operational Role & Security Boundary |
 | :--- | :--- | :--- |
-| **متراژ و ابعاد (طول، عرض، ارتفاع به متر)** | تلورانس `±2%` روی Bounding Box واقعی `glTF`/`GLB`؛ خروج = `FAIL` | `SKIPPED` |
-| **حداکثر پالیگان و پوینت (`Vertices`)** | سقف قطعی بدون تلورانس؛ عبور از سقف = `FAIL` | `SKIPPED` |
-| **رنگ‌های الزامی مدیر (`HEX`)** | تطبیق سخت‌گیرانه با الگوریتم ادراکی `CIELAB ΔE`؛ عدم تطبیق = `FAIL` | فقط ثبت در JSON |
-| **وضعیت انیمیشن و تکسچر** | تطابق دقیق وضعیت انیمیشن، سقف تعداد، رزولوشن (`4K/2K`) و فرمت (`png/ktx2`) | `SKIPPED` |
-| **ساختار، حجم LFS و نرمال‌سازی** | سقف ۱۰۰ مگابایت بسته، حداقل ۲ رندر، تبدیل خودکار اعداد فارسی/واحدها | همیشه فعال |
-
-*(نمونه‌های کامل فایل‌های `product-detail.json`، `derivative-config.json` و `owners.json` در بخش [بخش ۸ نسخه انگلیسی](#-8-core-engine-testing-contract--standard-json-schemas) در قالب بلوک‌های بازشونده قابل مشاهده و کپی هستند.)*
+| `THREEDMETA_WEBHOOK_URL` | Deploy Webhook | HTTPS endpoint in `shop-3d-api` receiving `model.published` JSON payloads (must enforce `https://`). |
+| `THREEDMETA_WEBHOOK_SECRET` | HMAC-SHA256 Signing | Shared secret generating `X-MetaRang-Signature-256: sha256=<hex>` header. |
+| `GITHUB_TOKEN` | Issue Spec Fetch | Optional Bearer token for `fetch_github_issue()` API calls in `analyze_3d_model.py`. |
+| `GITHUB_REPOSITORY` | Webhook Payload | Repository slug (`WORLD-OF-METARANG/assets-3d-models`; default still legacy `iranpsc/...` per `SEC-A3D-03`). |
+| `Git LFS (.gitattributes)` | Binary Storage | Tracks `.glb/.gltf/.bin/.fbx/.blend/.ktx2/.png/.jpg/.jpeg/.webp/.exr/.hdr` (`<=100MB` max package). |
 
 ---
 
-## 🔒 ۹. قفل مطلق `main` و حکمرانی مخزن
+## 7. Zero-Override 4-Gate `ci-actions@v2` Governance & Active Audit Findings
 
-* **سیاست `Zero-Override` (`enforce_admins: true`):** شاخه `main` بدون سبز شدن Status Check اکشن تحلیل (`pre-merge-3d-analysis`) و تایید مدیر، برای هیچ کاربری (حتی ادمین‌ها) قابل Merge نیست.
-* **رعایت استانداردهای گیت:** پیام‌های کامیت و عنوان PR باید از **Conventional Commits** پیروی کنند و فایل‌های باینری سه‌بعدی تحت **Git LFS** (با سقف ۱۰۰ مگابایت به ازای هر نسخه) ارسال شوند.
-* **احراز هویت شهروندی:** مشارکت‌کنندگان باید حساب گیت‌هاب و لینک شبکه‌های اجتماعی خود را در بخش **«درباره من»** پروفایل متارنگ (`metarang.com`) ثبت کنند تا محصولات مستقیم به نام شهروندی آن‌ها منتشر شود.
+### 7.1 Four Mandatory Zero-Override CI/CD Hard Gates
+
+| Hard Gate | Reusable Workflow (`ci-actions@v2`) | Deterministic Enforcement Scope |
+| :--- | :--- | :--- |
+| Gate 1: `governance` | `reusable-pr-governance.yml@v2` | Validates Conventional Commit PR title, `Signed-off-by` DCO commit footer, `Citizen-ID` (`HM-\d{4,10}`), `Task-UID`, and `Closes WORLD-OF-METARANG/<repo>#<num>` linkage. |
+| Gate 2: `auto-ci` + `domain-pr-gates` | `reusable-auto-ci.yml@v2` & `reusable-domain-pr-gates.yml@v2` | Runs stack detection, JSON/YAML/schema validation, native unit/selftest suites, and 3D v5 asset analysis gates (`gate-3d-v5-analysis`) with strict LF line endings. |
+| Gate 3: `security-gate` | `reusable-security-gate.yml@v2` | Executes Gitleaks secret scanning, Semgrep SAST, Trivy dependency/CVE scanning, 40-char Action SHA pinning enforcement, and AI Red-Team review under Zero-Override policy. |
+| Gate 4: `ai-spec-gate` | `reusable-ai-spec-gate.yml@v2` | Audits line-by-line PR diff compliance against the linked `task-hub` mandatory specification and bilingual `docs/tasks/<TASK-UID>/README.md` handoff deliverable. |
+
+### 7.2 Active Security & Architecture Audit Watchlist (`AUDIT-v2026.12.19-R3`)
+
+| Finding ID | Severity | File:Line Anchor | Verified Forensic Evidence |
+| :--- | :---: | :--- | :--- |
+| `SEC-A3D-01` | **HIGH** | `schemas/category-registry.json:175-270; scripts/validators/` | **Schema-to-implementation plugin drift for 9 of 12 asset categories** — `schemas/category-registry.json` declares dedicated validator module paths (`scripts/validators/wearable.py`, `urban_prop.py`, `interior_decor.py`, `foliage_nature.py`, `tech_gadget.py`, `art_sculpture.py`, `modular_kit.py`, `animation_pack.py`, `environment_vfx.py`) that do not exist on disk; runtime silently routes them to `scripts/validators/generic.py`. |
+| `SEC-A3D-02` | **HIGH** | `scripts/analyze_3d_model.py:340-356` | **KTX2 / Basis Universal texture validation blindness** — `inspect_textures()` whitelists `.ktx2`, `.exr`, and `.hdr` in `valid_exts`, but line 349 only decodes dimensions via Pillow for `.png/.jpg/.jpeg/.webp`. Consequently, `.ktx2` textures bypass resolution caps (`max_dim` stays `0` -> `N/A`) and 7-tier Basis Universal/UASTC/ETC1S header verification. |
+| `SEC-A3D-03` | **HIGH** | `scripts/deploy_webhook.py:37,65,68; scripts/apply-branch-protection.sh:4-5` | **Unvalidated webhook URL scheme (`urllib.request.urlopen`) & legacy `iranpsc/Model3d-Metaverse-Rang` references** — `send_webhook()` passes `THREEDMETA_WEBHOOK_URL` directly to `urllib.request.urlopen()` without enforcing `https://` scheme or host allowlist (SSRF / `file://` scheme risk in misconfigured environments); `apply-branch-protection.sh:4-5` and `deploy_webhook.py:65` still default to legacy `iranpsc/Model3d-Metaverse-Rang`. |
+| `SEC-A3D-04` | **MEDIUM** | `requirements.txt:1; .github/workflows/metarang-core.yml:16-36; scripts/generate_catalog.py` | **Zero automated pytest tests, unpinned `pillow>=10.0.0`, and CI `ai-spec-gate` missing `security-gate`** — Zero unit tests cover GLB binary parsing, Delta-E color tolerances, validator plugins, or webhook HMAC signatures; `generate_catalog.py` lacks `--help`/`argparse` guards (executing write side effects immediately on `--help`); `.github/workflows/metarang-core.yml` sets `ai-spec-gate.needs: [governance]` instead of `[governance, security-gate]`. |
 
 ---
 
-## 🗺️ ۱۰. نقشه راه پیاده‌سازی (۷ فاز نسخه ۵.۰)
+## 8. `task-hub` Issue-First Workflow, XP Attribution & 5 Governance Vaults
 
-| فاز | شرح عملیات و تحویل‌پذیرها | وضعیت |
-| :---: | :--- | :---: |
-| **۱** | تدوین و تثبیت سند اجرایی جامع نسخه ۵.۰ (`MR-3D-EXEC-V5.0.docx`) | ✅ تکمیل‌شده |
-| **۲** | تولید `README.md` دوزبانه (V5.0)، رجیستری ۱۲ دسته (`schemas/category-registry.json`)، ۱۲ تمپلیت فرم Issue، قالب PR دوزنجیره‌ای و `LICENSE` دوگانه | 🔄 در حال اجرا |
-| **۳** | پیاده‌سازی کاتالوگ زنده `main` (`catalog/`) و ربات لینک‌ساز خودکار ایشو (`issue-auto-linker.yml`) | ⏳ در نوبت |
-| **۴** | ارتقای هسته تحلیلگر به معماری پلاگین‌محور + پلاگین‌های تخصصی (`avatar.py` با RPM/Blendshapes، `vehicle.py` با ۱۰ زیرنوع Unity 6) + به‌روزرسانی `MetaRang-3D-Tester.exe` | ⏳ در نوبت |
-| **۵** | اعمال قفل مطلق `Zero-Override` روی `main` و تست عملیاتی روی ایشوی واقعی فانوس دریایی (`BN-1000/lighthouse/v1`) | ⏳ در نوبت |
-| **۶** | پیاده‌سازی اکشن دیپلوی (`HMAC Webhook + Retry`) + اندپوینت دریافت در Laravel و سرویس Queue Worker آپدیت `owners.json` | ⏳ در نوبت |
-| **۷** | اتصال زنده میکروسرویس Go برای بخش «درباره من» + فیلترهای ۱۲گانه و داشبورد تحلیلی در `3DMeta-Shop-Object-3D-Frontend` | ⏳ در نوبت |
+Every engineering or documentation change across the 40-repository **World of MetaRang** ecosystem follows a strict single-point-of-entry lifecycle governed by `WORLD-OF-METARANG/task-hub`. Direct pushes to `main` are forbidden. Contributors resolve an approved `Task-UID` under `task-hub`, attach the target repository sub-issue via GitHub's native Sub-Issues API before pushing any branch, sign every commit with DCO (`git commit -s`), document deliverables in bilingual `docs/tasks/<TASK-UID>/README.md`, and submit a Pull Request using the 4-section bilingual XP Ledger template. Upon squash-merge, `task-hub` automatically computes verified engineering XP, updates the contributor's international open-source resume, and broadcasts a signed 11-field receipt to the repository's Bale working group.
+
+**Synchronized 5-Vault Governance Archive (`AUDIT-v2026.12.19-R3`):**
+- **Vault 1 (`audit-engine`):** `catalog/3d-spatial-unity/assets-3d-models/FORENSIC_DOSSIER.md` & `technical-analysis.json` (`v2.3.0`)
+- **Vault 2 (`code-graph`):** `snapshots/repos/assets-3d-models.symbols.json` (`35` symbols)
+- **Vault 3 (`repo-topology`):** `topology/agents-guides/assets-3d-models.GEMINI.md` (mirrored to root `GEMINI.md`)
+- **Vault 4 (`executive-specs`):** `architecture/dossiers/3d-spatial-unity/assets-3d-models-charter.md`
+- **Vault 5 (`metarang-media`):** `geo-dossiers/assets-3d-models.md` (`Schema.org/SoftwareSourceCode`)
 
 </div>
